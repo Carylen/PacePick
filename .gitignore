@@ -1,0 +1,49 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next
+.next/
+out/
+build/
+next-env.d.ts
+.vercel
+
+# env
+.env
+.env.*
+!.env.example
+
+# docs — README.md tetap dilacak
+docs/*
+!docs/README.md
+
+# agent notes
+AGENTS.md
+.claude/
+.hermes/
+
+# db
+*.db
+*.db-journal
+prisma/migrations/dev.db*
+
+# test & cache
+coverage/
+playwright-report/
+test-results/
+.turbo/
+*.tsbuildinfo
+
+# os & editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# logs
+*.log
+npm-debug.log*
+yarn-error.log*

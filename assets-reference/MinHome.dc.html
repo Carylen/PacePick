@@ -1,0 +1,92 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--bg:#f7f7f5;--surface:#ffffff;--surface-sunk:#efefec;--ink:#1a1a1a;--ink-2:#55554f;--ink-3:#6b6b64;--line:#e6e6e1;--line-strong:#8e8e86;--brand:#1a1a1a;--on-brand:#ffffff;--tile-sage:#dde5da;--tile-sage-ink:#26331f;--tile-clay:#eadbd0;--tile-clay-ink:#3f2617;--tile-stone:#e4e2dc;--tile-stone-ink:#33322d;--accent:#3f6b4a;--accent-tint:#dde5da;--accent-ink:#26331f;--warning:#8a5a00;--danger:#b3261e;--shopee:#ee4d2d;--shopee-tint:#fdece7;--shopee-ink:#a3311b;--lazada:#1a1f71;--lazada-tint:#e8e9f5;--lazada-ink:#1a1f71;--focus:#3f6b4a;--shadow-card:0 1px 2px rgba(20,20,15,0.04), 0 6px 20px rgba(20,20,15,0.05);--shadow-sheet:0 -8px 32px rgba(20,20,15,0.12);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--radius-sm:10px;--radius-md:16px;--radius-lg:22px;--radius-xl:28px;--radius-pill:999px;--font-sans:"Instrument Sans", system-ui, -apple-system, sans-serif;--font-voice:"Instrument Serif", Georgia, serif;--font-mono:"Geist Mono", ui-monospace, monospace;--text-display:500 32px/36px var(--font-sans);--text-title:500 22px/28px var(--font-sans);--text-numeral:600 28px/32px var(--font-sans);--text-heading:500 17px/24px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-caption:500 12px/16px var(--font-sans);--text-voice:italic 400 26px/28px var(--font-voice);--text-mono:400 12px/16px var(--font-mono);}}</style>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Redesign minimalist · Beranda</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/pacepick/tokens.css">
+<link rel="stylesheet" href="ds/pacepick/bundle.css">
+<link rel="stylesheet" href="redesign.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@1&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="rd rd-min" data-theme="{{theme}}">
+<div class="rd-scroll" style="padding: 0 20px 48px">
+<header style="display: flex; justify-content: space-between; align-items: center; height: 60px; position: sticky; top: 0; background: var(--surface); z-index: 2">
+<span style="font-size: 16px; font-weight: 600; letter-spacing: -0.03em">pacepick</span>
+<div style="display: flex; gap: 18px; font-size: 14px"><a href="App.dc.html" style="color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px">Quiz</a><button class="m-btn" style="width: auto; min-height: 44px; font-size: 14px">Menu</button></div>
+</header>
+
+<section style="padding: 40px 0 0">
+<h1 style="margin: 0; font-size: 44px; line-height: 44px; font-weight: 500; letter-spacing: -0.045em">Sepatu lari,<br>dipilih dengan data.</h1>
+<div class="pp-mono" style="color: var(--ink-3); margin-top: 18px; display: flex; gap: 14px; flex-wrap: wrap"><span>312 produk</span><span>2 marketplace</span><span>dicek 2x sehari</span></div>
+<div style="display: flex; gap: 10px; margin-top: 28px"><a class="pp-btn pp-btn--primary" href="App.dc.html" style="border-radius: 6px">Mulai quiz</a><a class="pp-btn pp-btn--secondary" href="MinDetail.dc.html" style="border-radius: 6px">Pilihan minggu ini</a></div>
+</section>
+
+<section style="padding: 56px 0 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px"><h2 style="margin: 0; font-size: 13px; font-weight: 500; color: var(--ink-3)">Kategori</h2><span class="pp-mono" style="color: var(--ink-3)">04</span></div>
+<div>
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="4">
+<button class="m-btn m-row" aria-pressed="{{c.on}}" onClick="{{c.pick}}">
+<span class="pp-mono" style="color: var(--ink-3); width: 22px">{{c.n}}</span>
+<span style="flex-grow: 1; font-size: 22px; letter-spacing: -0.02em; {{c.weight}}">{{c.label}}</span>
+<span class="pp-mono" style="color: var(--ink-3)">{{c.count}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 48px 0 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px"><h2 style="margin: 0; font-size: 13px; font-weight: 500; color: var(--ink-3)">{{listTitle}}</h2><span class="pp-mono" style="color: var(--ink-3)">harga terendah</span></div>
+<div>
+<sc-for list="{{items}}" as="p" hint-placeholder-count="3">
+<a href="MinDetail.dc.html" class="m-row" style="text-decoration: none; color: var(--ink)">
+<div style="width: 64px; height: 64px; background: var(--surface-sunk); flex: none; display: flex; align-items: center; justify-content: center; color: var(--ink-3)"><svg viewBox="0 0 120 60" width="52" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M8 44c0-6 3-10 8-12l18-6 10-14c2-3 6-3 8 0l6 8c6 6 16 9 30 11 12 2 24 6 24 13v4c0 3-2 5-5 5H13c-3 0-5-2-5-5z"></path></svg></div>
+<div style="flex-grow: 1; min-width: 0"><div style="font-size: 15px; font-weight: 500">{{p.name}}</div><div style="font-size: 13px; color: var(--ink-3); margin-top: 2px">{{p.brand}} · {{p.stores}} toko</div></div>
+<div style="text-align: right"><div class="pp-num" style="font-size: 16px; font-weight: 600">{{p.lo}}</div><div class="pp-mono" style="color: var(--ink-3); margin-top: 2px">{{p.fresh}}</div></div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 48px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<div style="background: var(--surface); padding: 18px 16px 18px 0"><div class="pp-num" style="font-size: 32px; font-weight: 600; letter-spacing: -0.03em">96%</div><div style="font-size: 13px; color: var(--ink-3); margin-top: 4px">harga dicek kurang dari 24 jam</div></div>
+<div style="background: var(--surface); padding: 18px 0 18px 16px"><div class="pp-num" style="font-size: 32px; font-weight: 600; letter-spacing: -0.03em">0</div><div style="font-size: 13px; color: var(--ink-3); margin-top: 4px">slot rekomendasi yang dibayar toko</div></div>
+</section>
+
+<p style="margin: 32px 0 0; font-size: 12px; line-height: 16px; color: var(--ink-3)">Link affiliate. Kami dapat komisi tanpa biaya tambahan buatmu. Harga final mengikuti toko.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+var CATS = [["shoes", "Sepatu lari", 48], ["top", "Atasan", 36], ["bottom", "Bawahan", 29], ["acc", "Aksesori", 41]];
+var ITEMS = {
+  shoes: [["Pegasus 41", "Nike", 3, "Rp1.799.000", "4j"], ["Novablast 4", "ASICS", 2, "Rp1.899.000", "5j"], ["Adizero SL2", "Adidas", 4, "Rp1.299.000", "3j"], ["Hyperglide 2.0", "Ortuseight", 2, "Rp549.000", "6j"]],
+  top: [["Dri-FIT Miler", "Nike", 3, "Rp349.000", "5j"], ["Own The Run Tee", "Adidas", 2, "Rp329.000", "8j"]],
+  bottom: [["Core Compression Tights", "2XU", 1, "Rp899.000", "9j"]],
+  acc: [["Running Socks", "Ortuseight", 2, "Rp49.000", "8j"]]
+};
+class Component extends DCLogic {
+  renderVals() {
+    var s = this.state || {}, self = this, cat = s.cat || "shoes";
+    var label = CATS.filter(function (c) { return c[0] === cat; })[0][1];
+    return {
+      theme: this.props.theme === "dark" ? "dark" : "light",
+      cats: CATS.map(function (c, i) { var on = c[0] === cat; return { n: "0" + (i + 1), label: c[1], count: c[2], on: on ? "true" : "false", weight: on ? "font-weight: 500; color: var(--ink);" : "font-weight: 400; color: var(--ink-3);", pick: function () { self.setState({ cat: c[0] }); } }; }),
+      listTitle: label + " · paling banyak dicari",
+      items: ITEMS[cat].map(function (x) { return { name: x[0], brand: x[1], stores: x[2], lo: x[3], fresh: "dicek " + x[4] }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

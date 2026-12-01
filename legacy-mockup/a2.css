@@ -1,0 +1,76 @@
+.a2 .scroll{position:relative;z-index:1}
+.a2 .blob{position:absolute;z-index:0}
+.a2 .topbar{position:sticky;top:10px;z-index:3;margin-top:10px;height:56px;padding:0 6px 0 16px;border-radius:999px;background:var(--g-card-strong);-webkit-backdrop-filter:blur(30px) saturate(120%);backdrop-filter:blur(30px) saturate(120%);border:0.5px solid var(--g-hair);box-shadow:var(--g-shadow)}
+.a2 .pp-card,.a2 .pp-compare,.a2 .g-panel{background:var(--g-card);-webkit-backdrop-filter:blur(24px) saturate(120%);backdrop-filter:blur(24px) saturate(120%);border:0.5px solid var(--g-hair);box-shadow:var(--g-shadow)}
+.a2 .pp-card{border-radius:22px}
+.a2 .pp-compare{border-radius:24px}
+.a2 .pp-row{border-top-color:var(--g-hair) !important}
+.a2 .pp-note{border-top-color:var(--g-hair)}
+.a2 .pp-chip{box-shadow:none;background:var(--g-card);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.a2 .pp-chip.is-active{background:var(--ink);color:var(--bg)}
+.a2 .pp-opt{box-shadow:none;background:var(--g-card);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:0.5px solid var(--g-hair);border-radius:20px}
+.a2 .pp-opt.is-on{background:var(--g-card-strong);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.a2 .pp-opt .chk{box-shadow:inset 0 0 0 1px var(--line-strong)}
+.a2 .pp-progress i{background:var(--g-sel)}
+.a2 .pp-disclosure{background:var(--g-card);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.a2 .pp-disclosure--inline{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.a2 .pp-btn--secondary{box-shadow:none;background:var(--g-card-strong);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.a2 .pp-card__img{background:var(--g-sel)}
+.a2 .bar{left:12px;right:12px;bottom:16px;border-radius:28px;padding:8px 8px 8px 18px;background:var(--g-card-strong);-webkit-backdrop-filter:blur(30px) saturate(120%);backdrop-filter:blur(30px) saturate(120%);border:0.5px solid var(--g-hair);box-shadow:var(--g-shadow);z-index:4}
+.a2 .quizbar{padding:12px}
+.a2 .sheet{background:var(--g-card-strong);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
+.a2 .cmpgrid{display:grid;gap:6px}
+.a2 .cmpwrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-top:12px}
+@container (min-width: 900px){
+.a2 .quizbar{position:static;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:12px 0 0}
+.a2 .bar.tray{left:50%;right:auto;transform:translateX(-50%);width:560px}
+}
+
+/* ronde 1: riwayat harga, panduan ukuran, pantau harga */
+.a2 .xgrid{display:grid;gap:12px;margin-top:12px}
+.a2 .hist-chart{position:relative;height:150px;margin:4px 0}
+.a2 .hist-chart svg{display:block;width:100%;height:100%;overflow:visible}
+.a2 .hist-chart input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.a2 .hist-chart:focus-within{outline:2px solid var(--focus);outline-offset:6px;border-radius:12px}
+.a2 .hist-guide{position:absolute;top:0;bottom:0;width:1px;background:var(--ink);opacity:.3;pointer-events:none}
+.a2 .hist-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 2.5px var(--accent);pointer-events:none}
+.a2 .a2seg{display:inline-flex;background:var(--g-sel);border-radius:999px;padding:3px}
+.a2 .a2seg button{appearance:none;border:0;height:36px;padding:0 14px;border-radius:999px;font:500 13px var(--font-sans);cursor:pointer;background:transparent;color:var(--ink-2)}
+.a2 .a2seg button.is-on{background:var(--g-card-strong);color:var(--ink)}
+.a2 .sizechips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.a2 .sizechip{appearance:none;border:0;flex:none;min-width:48px;height:44px;border-radius:14px;background:var(--g-sel);color:var(--ink);font:500 14px var(--font-sans);cursor:pointer;font-variant-numeric:tabular-nums}
+.a2 .sizechip.is-on{background:var(--ink);color:var(--bg)}
+.a2 .srow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums;border-radius:10px}
+.a2 .srow.is-h{font-size:12px;color:var(--ink-3);font-weight:500}
+.a2 .srow.is-hl{background:var(--accent-tint);color:var(--accent-ink);font-weight:600}
+.a2 .wprog{height:6px;border-radius:3px;background:var(--g-sel);overflow:hidden}
+.a2 .wprog i{display:block;height:100%;border-radius:3px;background:var(--ink)}
+.a2 .wprog i.is-hit{background:var(--accent)}
+@container (min-width: 900px){
+.a2 .xgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:32px;align-items:start}
+}
+
+/* ronde 2: ulasan, bagikan, sepatuku */
+.a2 .rev{display:grid;gap:16px}
+@container (min-width: 900px){
+.a2 .rev{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+}
+
+/* pilihan marketplace: kaca bernuansa merek yang bergeser */
+.a2 .store-list{position:relative;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:26px;background:var(--g-card);-webkit-backdrop-filter:blur(24px) saturate(120%);backdrop-filter:blur(24px) saturate(120%);box-shadow:var(--g-shadow)}
+.a2 .store-pill{position:absolute;z-index:0;left:6px;right:6px;top:6px;height:76px;border-radius:20px;pointer-events:none;transition:transform .65s cubic-bezier(.45,.05,.2,1),background-color .5s ease,box-shadow .5s ease}
+.a2 .store-row{position:relative;z-index:1;appearance:none;border:0;background:transparent;font:inherit;color:var(--ink);text-align:left;cursor:pointer;width:100%;height:76px;display:flex;align-items:center;gap:12px;padding:0 14px;border-radius:20px}
+.a2 .store-row:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+@media (prefers-reduced-motion: reduce){.a2 .store-pill{transition:none}}
+
+/* responsive: kolom grid tidak boleh melebar oleh isinya, tidak ada geser horizontal */
+.a2 .scroll{overflow-x:hidden}
+.a2 .detail>*,.a2 .xgrid>*,.a2 .hero>*,.a2 .rev>*,.a2 .cmpgrid>*{min-width:0}
+.a2 .cmpgrid>*{overflow-wrap:anywhere}
+@container (max-width: 899px){
+.a2 .detail,.a2 .hero,.a2 .xgrid,.a2 .rev{grid-template-columns:minmax(0,1fr)}
+}
+@supports (height: 100dvh){
+.a2.app,.a2 .scroll{height:100dvh}
+}
+.a2 .bar{bottom:calc(16px + env(safe-area-inset-bottom, 0px))}

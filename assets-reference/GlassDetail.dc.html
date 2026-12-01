@@ -1,0 +1,97 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--bg:#f7f7f5;--surface:#ffffff;--surface-sunk:#efefec;--ink:#1a1a1a;--ink-2:#55554f;--ink-3:#6b6b64;--line:#e6e6e1;--line-strong:#8e8e86;--brand:#1a1a1a;--on-brand:#ffffff;--tile-sage:#dde5da;--tile-sage-ink:#26331f;--tile-clay:#eadbd0;--tile-clay-ink:#3f2617;--tile-stone:#e4e2dc;--tile-stone-ink:#33322d;--accent:#3f6b4a;--accent-tint:#dde5da;--accent-ink:#26331f;--warning:#8a5a00;--danger:#b3261e;--shopee:#ee4d2d;--shopee-tint:#fdece7;--shopee-ink:#a3311b;--lazada:#1a1f71;--lazada-tint:#e8e9f5;--lazada-ink:#1a1f71;--focus:#3f6b4a;--shadow-card:0 1px 2px rgba(20,20,15,0.04), 0 6px 20px rgba(20,20,15,0.05);--shadow-sheet:0 -8px 32px rgba(20,20,15,0.12);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--radius-sm:10px;--radius-md:16px;--radius-lg:22px;--radius-xl:28px;--radius-pill:999px;--font-sans:"Instrument Sans", system-ui, -apple-system, sans-serif;--font-voice:"Instrument Serif", Georgia, serif;--font-mono:"Geist Mono", ui-monospace, monospace;--text-display:500 32px/36px var(--font-sans);--text-title:500 22px/28px var(--font-sans);--text-numeral:600 28px/32px var(--font-sans);--text-heading:500 17px/24px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-caption:500 12px/16px var(--font-sans);--text-voice:italic 400 26px/28px var(--font-voice);--text-mono:400 12px/16px var(--font-mono);}}</style>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Redesign glass · Detail produk</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/pacepick/tokens.css">
+<link rel="stylesheet" href="ds/pacepick/bundle.css">
+<link rel="stylesheet" href="redesign.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@1&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="rd rd-glass" data-theme="{{theme}}">
+<div class="blob" aria-hidden="true" style="width: 340px; height: 340px; left: 30px; top: -40px; background: var(--blob1)"></div>
+<div class="blob" aria-hidden="true" style="width: 240px; height: 240px; right: -90px; top: 420px; background: var(--blob2)"></div>
+<div class="blob" aria-hidden="true" style="width: 260px; height: 260px; left: -100px; top: 700px; background: var(--blob3)"></div>
+
+<div class="rd-scroll" style="padding: 12px 14px 130px; display: flex; flex-direction: column; gap: 14px">
+<header style="display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 3">
+<a href="GlassHome.dc.html" class="glass" aria-label="Kembali" style="width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--ink)"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l-6 6 6 6"></path></svg></a>
+<button class="glass" aria-label="{{saveLabel}}" aria-pressed="{{savedStr}}" onClick="{{toggleSave}}" style="appearance: none; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--ink)"><svg viewBox="0 0 20 20" width="19" height="19" fill="{{saveFill}}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10v14l-5-3.5L5 17z"></path></svg></button>
+</header>
+
+<div style="height: 250px; display: flex; align-items: center; justify-content: center; position: relative">
+<svg viewBox="0 0 120 60" width="300" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M8 44c0-6 3-10 8-12l18-6 10-14c2-3 6-3 8 0l6 8c6 6 16 9 30 11 12 2 24 6 24 13v4c0 3-2 5-5 5H13c-3 0-5-2-5-5z"></path><path d="M8 48h106"></path><path d="M50 22l8 4M46 27l8 4"></path></svg>
+<div class="glass" style="position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); border-radius: 999px; padding: 6px; display: flex; gap: 6px">
+<sc-for list="{{colors}}" as="c" hint-placeholder-count="3"><button aria-label="{{c.label}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="{{c.style}}"></button></sc-for>
+</div>
+</div>
+
+<section class="glass-strong" style="border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; font-weight: 500; color: var(--ink-2)">Nike · Road running</span><span class="pp-badge" style="background: var(--ink); color: var(--bg)">Paling cocok</span></div>
+<h1 style="margin: 0; font-size: 30px; line-height: 32px; font-weight: 500; letter-spacing: -0.03em">Pegasus 41</h1>
+<div style="display: flex; align-items: baseline; gap: 8px"><span class="pp-num" style="font-size: 26px; font-weight: 600">Rp1.799.000</span><span style="font-size: 13px; color: var(--ink-2)">sampai Rp2.099.000</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px">
+<div style="border-radius: 18px; padding: 12px; background: var(--g-card); border: 1px solid var(--g-border)"><div style="font-size: 12px; color: var(--ink-2)">Bantalan</div><div class="pp-num" style="font-size: 20px; font-weight: 600; margin-top: 4px">8,5</div></div>
+<div style="border-radius: 18px; padding: 12px; background: var(--g-card); border: 1px solid var(--g-border)"><div style="font-size: 12px; color: var(--ink-2)">Berat</div><div class="pp-num" style="font-size: 20px; font-weight: 600; margin-top: 4px">280 g</div></div>
+<div style="border-radius: 18px; padding: 12px; background: var(--g-card); border: 1px solid var(--g-border)"><div style="font-size: 12px; color: var(--ink-2)">Drop</div><div class="pp-num" style="font-size: 20px; font-weight: 600; margin-top: 4px">10 mm</div></div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-2)">Bantalan empuk dan stabil, pas untuk 5–10 km tiga kali seminggu. Masuk budget Rp1,5–2,5 jt.</p>
+</section>
+
+<section class="glass" style="border-radius: 28px; padding: 8px">
+<div style="padding: 12px 12px 8px; display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 16px; font-weight: 500">Harga di 3 toko</h2><span class="pp-mono" style="color: var(--ink-2)">selisih Rp300 rb</span></div>
+<div role="radiogroup" aria-label="Pilih toko" style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{stores}}" as="r" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{r.on}}" onClick="{{r.pick}}" style="{{r.style}}">
+<div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><span class="{{r.badge}}"><i></i>{{r.platform}}</span><span style="font-size: 14px; font-weight: 500">{{r.store}}</span><span class="{{r.freshCls}}"><i></i>{{r.fresh}}</span></div>
+<div style="text-align: right"><div style="font-size: 11px; font-weight: 500; color: var(--ink-2)">{{r.tag}}</div><div class="pp-num" style="font-size: 17px; font-weight: 600">{{r.price}}</div></div>
+</button>
+</sc-for>
+</div>
+<p style="margin: 0; padding: 10px 12px 8px; font-size: 12px; line-height: 16px; color: var(--ink-2)">Harga final mengikuti toko: voucher, flash sale, dan ongkir. Komisi affiliate tidak menambah harga.</p>
+</section>
+</div>
+
+<div class="glass-strong" style="position: absolute; z-index: 4; left: 12px; right: 12px; bottom: 20px; border-radius: 999px; padding: 6px 6px 6px 20px; display: flex; align-items: center; gap: 12px">
+<div style="flex: none; display: flex; flex-direction: column"><span class="pp-num" style="font-size: 16px; font-weight: 600">{{sel.price}}</span><span class="pp-mono" style="color: var(--ink-2)">{{sel.platform}}</span></div>
+<a class="pp-btn pp-btn--primary" href="#" rel="sponsored noopener" style="flex-grow: 1">Beli di {{sel.platform}} <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"></path></svg></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+var STORES = [["Shopee", "shopee", "Nike Official Store", "Rp1.799.000", "dicek 4 jam lalu", false], ["Lazada", "lazada", "LazMall Nike", "Rp1.849.000", "dicek 6 jam lalu", false], ["Shopee", "shopee", "Sportstation", "Rp2.099.000", "dicek 1 hari lalu", true]];
+var COLORS = [["Hitam/putih", "#1f1f1f", "#f2f2ee"], ["Abu cool grey", "#9a9da1", "#e6e7e8"], ["Sage", "#7d9a83", "#e9efe7"]];
+class Component extends DCLogic {
+  renderVals() {
+    var s = this.state || {}, self = this;
+    var sel = s.sel || 0, color = s.color || 0, saved = !!s.saved;
+    var stores = STORES.map(function (r, i) {
+      var on = i === sel;
+      return { platform: r[0], badge: "pp-badge is-" + r[1], store: r[2], price: r[3], fresh: r[4], freshCls: r[5] ? "pp-fresh is-stale" : "pp-fresh", tag: i === 0 ? "Termurah" : "",
+        on: on ? "true" : "false", pick: function () { self.setState({ sel: i }); },
+        style: "appearance: none; cursor: pointer; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; border-radius: 20px; font: inherit; color: var(--ink); text-align: left; " + (on ? "background: var(--g-card-strong); border: 1.5px solid var(--ink);" : "background: transparent; border: 1.5px solid transparent;") };
+    });
+    return {
+      theme: this.props.theme === "dark" ? "dark" : "light",
+      stores: stores, sel: stores[sel],
+      colors: COLORS.map(function (c, i) { var on = i === color; return { label: c[0], on: on ? "true" : "false", pick: function () { self.setState({ color: i }); },
+        style: "appearance: none; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; border: 0; background: " + c[2] + "; box-shadow: inset 0 0 0 8px " + c[1] + (on ? ", 0 0 0 2px var(--g-card-strong), 0 0 0 4px var(--ink)" : "") }; }),
+      savedStr: saved ? "true" : "false", saveLabel: saved ? "Hapus dari simpanan" : "Simpan produk", saveFill: saved ? "currentColor" : "none",
+      toggleSave: function () { self.setState({ saved: !saved }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

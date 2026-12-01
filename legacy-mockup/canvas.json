@@ -1,0 +1,365 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Beranda",
+      "page": "current",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "Quiz.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Quiz personalisasi",
+      "page": "current",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "Hasil.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Hasil rekomendasi",
+      "page": "current",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "Detail.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Detail produk",
+      "page": "current",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "App.dc.html",
+      "x": 0,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Prototipe gabungan · mobile",
+      "page": "current",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "Desktop.dc.html",
+      "x": 470,
+      "y": 1264,
+      "w": 1440,
+      "h": 900,
+      "title": "Prototipe gabungan · desktop",
+      "page": "current",
+      "is_interactive": true
+    },
+    {
+      "file": "Admin.dc.html",
+      "x": 0,
+      "y": 2564,
+      "w": 1440,
+      "h": 1100,
+      "title": "Dashboard admin",
+      "expand": "fill",
+      "page": "current",
+      "is_interactive": true
+    },
+    {
+      "file": "GlassHome.dc.html",
+      "x": 0,
+      "y": 4164,
+      "w": 390,
+      "h": 844,
+      "title": "Tidak terpakai · A1 · Beranda",
+      "page": "flowa",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "GlassDetail.dc.html",
+      "x": 470,
+      "y": 4164,
+      "w": 390,
+      "h": 844,
+      "title": "Tidak terpakai · A1 · Detail",
+      "page": "flowa",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "MinHome.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "B · Minimalist · Beranda",
+      "page": "redesign",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "MinDetail.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "B · Minimalist · Detail produk",
+      "page": "redesign",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "GlassSoft.dc.html",
+      "x": 940,
+      "y": 4164,
+      "w": 390,
+      "h": 844,
+      "title": "Tidak terpakai · A2 awal · Beranda",
+      "page": "flowa",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "GlassSoftCompare.dc.html",
+      "x": 1410,
+      "y": 4164,
+      "w": 390,
+      "h": 844,
+      "title": "Tidak terpakai · A2 awal · Bandingkan",
+      "page": "flowa",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "GlassSoftDetail.dc.html",
+      "x": 1880,
+      "y": 4164,
+      "w": 390,
+      "h": 844,
+      "title": "Tidak terpakai · A2 awal · Detail",
+      "page": "flowa",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "A2App.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Prototipe lengkap · mobile",
+      "page": "flowa",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "A2Desktop.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Prototipe lengkap · desktop",
+      "page": "flowa",
+      "is_interactive": true
+    },
+    {
+      "file": "A2Admin.dc.html",
+      "x": 0,
+      "y": 2564,
+      "w": 1440,
+      "h": 1100,
+      "title": "Dashboard admin",
+      "expand": "fill",
+      "page": "flowa",
+      "is_interactive": true
+    },
+    {
+      "file": "A2Watch.dc.html",
+      "x": 1880,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Pantauan harga",
+      "page": "flowa",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "A2Detail.dc.html",
+      "x": 0,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Detail produk: riwayat harga dan ukuran",
+      "page": "flowa",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "A2Share.dc.html",
+      "x": 940,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Bagikan perbandingan",
+      "page": "flowa",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "A2Shared.dc.html",
+      "x": 1410,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Tampilan penerima tautan",
+      "page": "flowa",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "A2Shoes.dc.html",
+      "x": 2350,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Sepatuku: pengingat ganti",
+      "page": "flowa",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "A2Reviews.dc.html",
+      "x": 470,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Detail produk: ringkasan ulasan",
+      "page": "flowa",
+      "is_interactive": true,
+      "radius": 40
+    },
+    {
+      "file": "A2AdminMobile.dc.html",
+      "x": 1520,
+      "y": 2564,
+      "w": 390,
+      "h": 844,
+      "title": "Dashboard admin · mobile",
+      "page": "current",
+      "is_interactive": true,
+      "radius": 40
+    }
+  ],
+  "annotations": [
+    {
+      "id": "flow",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Pacepick · alur mobile",
+      "kind": "title1",
+      "page": "current"
+    },
+    {
+      "id": "proto",
+      "x": 0,
+      "y": 964,
+      "w": 240,
+      "maxW": 1910,
+      "text": "Prototipe gabungan · mobile dan desktop",
+      "kind": "title1",
+      "page": "current"
+    },
+    {
+      "id": "admin",
+      "x": 0,
+      "y": 2264,
+      "w": 240,
+      "maxW": 1910,
+      "text": "Dashboard admin: desktop dan mobile",
+      "kind": "title1",
+      "page": "current"
+    },
+    {
+      "id": "rdB",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 860,
+      "text": "Arah B · Minimalist",
+      "kind": "title1",
+      "page": "redesign"
+    },
+    {
+      "id": "fa_main",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 1910,
+      "text": "Alur utama",
+      "kind": "title1",
+      "page": "flowa"
+    },
+    {
+      "id": "fa_feat",
+      "x": 0,
+      "y": 964,
+      "w": 240,
+      "maxW": 2740,
+      "text": "Fitur lanjutan",
+      "kind": "title1",
+      "page": "flowa"
+    },
+    {
+      "id": "fa_admin",
+      "x": 0,
+      "y": 2264,
+      "w": 240,
+      "maxW": 1440,
+      "text": "Dashboard admin",
+      "kind": "title1",
+      "page": "flowa"
+    },
+    {
+      "id": "fa_arsip",
+      "x": 0,
+      "y": 3864,
+      "w": 240,
+      "maxW": 2270,
+      "text": "Tidak terpakai, bisa dihapus",
+      "kind": "title1",
+      "page": "flowa"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "current",
+      "name": "Desain saat ini"
+    },
+    {
+      "id": "flowa",
+      "name": "Flow A"
+    },
+    {
+      "id": "redesign",
+      "name": "Pilihan redesign"
+    }
+  ]
+}

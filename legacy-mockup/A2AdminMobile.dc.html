@@ -1,0 +1,633 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--bg:#f7f7f5;--surface:#ffffff;--surface-sunk:#efefec;--ink:#1a1a1a;--ink-2:#55554f;--ink-3:#6b6b64;--line:#e6e6e1;--line-strong:#8e8e86;--brand:#1a1a1a;--on-brand:#ffffff;--tile-sage:#dde5da;--tile-sage-ink:#26331f;--tile-clay:#eadbd0;--tile-clay-ink:#3f2617;--tile-stone:#e4e2dc;--tile-stone-ink:#33322d;--accent:#3f6b4a;--accent-tint:#dde5da;--accent-ink:#26331f;--warning:#8a5a00;--danger:#b3261e;--shopee:#ee4d2d;--shopee-tint:#fdece7;--shopee-ink:#a3311b;--lazada:#1a1f71;--lazada-tint:#e8e9f5;--lazada-ink:#1a1f71;--focus:#3f6b4a;--shadow-card:0 1px 2px rgba(20,20,15,0.04), 0 6px 20px rgba(20,20,15,0.05);--shadow-sheet:0 -8px 32px rgba(20,20,15,0.12);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--radius-sm:10px;--radius-md:16px;--radius-lg:22px;--radius-xl:28px;--radius-pill:999px;--font-sans:"Instrument Sans", system-ui, -apple-system, sans-serif;--font-voice:"Instrument Serif", Georgia, serif;--font-mono:"Geist Mono", ui-monospace, monospace;--text-display:500 32px/36px var(--font-sans);--text-title:500 22px/28px var(--font-sans);--text-numeral:600 28px/32px var(--font-sans);--text-heading:500 17px/24px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-caption:500 12px/16px var(--font-sans);--text-voice:italic 400 26px/28px var(--font-voice);--text-mono:400 12px/16px var(--font-mono);}}</style>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pacepick · Dashboard admin mobile</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/pacepick/tokens.css">
+<link rel="stylesheet" href="ds/pacepick/bundle.css">
+<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="redesign.css">
+<link rel="stylesheet" href="a2admin.css">
+<script src="ds/pacepick/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@1&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="adm a2 rd-soft" data-theme="{{theme}}" style="{{accStyle}}">
+<div class="blob" aria-hidden="true" style="width: 420px; height: 420px; left: -140px; top: -60px; background: var(--blob1); opacity: .85"></div>
+<div class="blob" aria-hidden="true" style="width: 380px; height: 380px; right: -120px; top: 260px; background: var(--blob2); opacity: .85"></div>
+<div class="blob" aria-hidden="true" style="width: 360px; height: 360px; left: 35%; top: 760px; background: var(--blob3); opacity: .85"></div>
+<div class="adm-shell">
+
+<aside class="adm-side">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
+<span class="pp-logo"><span class="pp-logo__mark"><sc-if value="{{hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{logo}}" alt=""></sc-if><sc-if value="{{noLogo}}" hint-placeholder-val="{{ true }}">{{initial}}</sc-if></span><span>{{name}}</span></span>
+<span class="pp-mono" style="color: var(--ink-3)">admin</span>
+</div>
+<nav class="adm-nav" aria-label="Menu admin">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><button class="{{t.cls}}" aria-current="{{t.current}}" onClick="{{t.pick}}"><svg class="adm-ico" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><span class="lbl-d">{{t.label}}</span><span class="lbl-m">{{t.short}}</span><sc-if value="{{t.hasBadge}}" hint-placeholder-val="{{ false }}"><i>{{t.badge}}</i></sc-if></button></sc-for>
+<button class="{{more.cls}}" aria-current="{{more.current}}" onClick="{{more.pick}}"><svg class="adm-ico" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h.01M10 10h.01M15 10h.01"></path></svg><span class="lbl-m">Lainnya</span></button>
+</nav>
+<div class="adm-foot"><span>Masuk sebagai Rani · Editor</span><span>Data contoh, bukan data live</span></div>
+</aside>
+
+<main class="adm-main">
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">{{toastText}}</div></sc-if>
+
+<sc-if value="{{isOverview}}" hint-placeholder-val="{{ true }}">
+<div class="adm-head">
+<div><span class="pp-mono" style="color: var(--ink-3)">Rabu, 11 November 2026</span><h1>Ringkasan</h1></div>
+<div style="display: flex; background: var(--g-sel); border-radius: var(--radius-pill); padding: 3px"><sc-for list="{{ranges}}" as="r" hint-placeholder-count="2"><button aria-pressed="{{r.on}}" onClick="{{r.pick}}" style="{{r.style}}">{{r.label}}</button></sc-for></div>
+</div>
+<div class="kpis">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div class="kpi"><span>{{k.label}}</span><b>{{k.value}}</b><small>{{k.note}}</small></div></sc-for>
+</div>
+<div class="cols">
+<section class="panel">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><h2>Klik keluar ke toko</h2><div class="legend"><span><i style="background: var(--shopee)"></i>Shopee</span><span><i style="background: var(--lazada)"></i>Lazada</span></div></div>
+<div class="chart" role="img" aria-label="{{chartLabel}}">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="7"><div class="col"><div class="seg" style="{{b.sStyle}}"></div><div class="seg" style="{{b.lStyle}}"></div><div class="lbl">{{b.label}}</div></div></sc-for>
+</div>
+</section>
+<section class="panel">
+<h2>Perlu tindakan</h2>
+<div>
+<div class="todo"><span class="st ok">{{queueCount}}</span><div style="flex-grow: 1; font-size: 14px; line-height: 20px">Item menunggu persetujuan dari job Cari produk baru dan Perbarui data</div><button class="pp-btn pp-btn--primary pp-btn--sm" onClick="{{goQueue}}">Tinjau</button></div>
+<div class="todo"><span class="st warn">9</span><div style="flex-grow: 1; font-size: 14px; line-height: 20px">Produk tidak muncul di API Shopee pagi ini, sekarang disembunyikan sementara</div><button class="pp-btn pp-btn--secondary pp-btn--sm" onClick="{{goHidden}}">Tinjau</button></div>
+<div class="todo"><span class="st warn">{{needSpecCount}}</span><div style="flex-grow: 1; font-size: 14px; line-height: 20px">Produk belum punya spesifikasi kurasi</div><button class="pp-btn pp-btn--secondary pp-btn--sm" onClick="{{goNeedSpec}}">Lengkapi</button></div>
+<div class="todo"><span class="st err">1</span><div style="flex-grow: 1; font-size: 14px; line-height: 20px">{{lazadaIssue}}</div><button class="pp-btn pp-btn--secondary pp-btn--sm" onClick="{{goSync}}">Lihat log</button></div>
+</div>
+</section>
+</div>
+<div class="cols">
+<section class="panel">
+<h2>Produk paling sering diklik</h2>
+<div class="tbl-wrap d-only"><table class="tbl" style="min-width: 520px"><thead><tr><th>Produk</th><th class="num">Klik</th><th>Platform</th><th class="num">Estimasi komisi</th></tr></thead><tbody>
+<sc-for list="{{topProducts}}" as="p" hint-placeholder-count="5"><tr><td><div style="font-weight: 500">{{p.name}}</div><div style="font-size: 12px; color: var(--ink-3)">{{p.brand}}</div></td><td class="num">{{p.clicks}}</td><td><div class="hbar" style="width: 96px; background: var(--lazada)"><i style="{{p.shareStyle}}"></i></div><div class="pp-mono" style="color: var(--ink-3); margin-top: 4px">{{p.shareText}}</div></td><td class="num">{{p.comm}}</td></tr></sc-for>
+</tbody></table></div>
+<div class="m-only m-list">
+<sc-for list="{{topProducts}}" as="p" hint-placeholder-count="5">
+<div class="m-item">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px"><div style="min-width: 0"><div style="font-weight: 500">{{p.name}}</div><div style="font-size: 12px; color: var(--ink-3)">{{p.brand}}</div></div><div style="text-align: right"><div class="pp-num" style="font-weight: 600">{{p.clicks}} klik</div><div class="pp-mono" style="color: var(--ink-3)">{{p.comm}}</div></div></div>
+<div class="hbar" style="margin-top: 8px; background: var(--lazada)"><i style="{{p.shareStyle}}"></i></div>
+<div class="pp-mono" style="color: var(--ink-3); margin-top: 4px">{{p.shareText}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+<section class="panel">
+<h2>Jawaban budget di quiz</h2>
+<sc-for list="{{budgetAns}}" as="b" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>{{b.label}}</span><span class="pp-mono">{{b.pct}}%</span></div><div class="hbar"><i style="{{b.style}}"></i></div></div></sc-for>
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: var(--ink-3)">Dari {{quizCount}} quiz yang selesai. Pakai ini untuk menentukan produk mana yang perlu dikurasi dulu.</p>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{isCatalog}}" hint-placeholder-val="{{ false }}">
+<div class="adm-head">
+<div><span class="pp-mono" style="color: var(--ink-3)">Contoh {{catalogCount}} dari 312 produk</span><h1>Katalog dan kurasi</h1></div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-3); min-width: 240px">Cari produk<input class="pp-input" value="{{q}}" onChange="{{setQ}}" placeholder="Pegasus, ASICS, tights"></label>
+</div>
+<div class="pp-chips"><sc-for list="{{catFilters}}" as="f" hint-placeholder-count="4"><button class="{{f.cls}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<small> {{f.count}}</small></button></sc-for></div>
+<section class="panel" style="padding: 4px 16px">
+<div class="tbl-wrap d-only"><table class="tbl"><thead><tr><th>Produk</th><th>Kategori</th><th class="num">Harga</th><th>Toko</th><th>Update harga</th><th>Status</th><th>Tampil</th><th></th></tr></thead><tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><tr>
+<td><div style="font-weight: 500">{{r.name}}</div><div style="font-size: 12px; color: var(--ink-3)">{{r.brand}}</div></td>
+<td>{{r.cat}}</td>
+<td class="num" style="white-space: nowrap">{{r.range}}</td>
+<td><span class="pp-card__meta"><span class="pp-dots"><sc-for list="{{r.dots}}" as="d" hint-placeholder-count="2"><i class="{{d}}"></i></sc-for></span>{{r.stores}}</span></td>
+<td><span class="{{r.freshCls}}"><i></i>{{r.fresh}}</span></td>
+<td><span class="{{r.stCls}}">{{r.status}}</span></td>
+<td><button class="{{r.swCls}}" role="switch" aria-checked="{{r.visible}}" aria-label="{{r.swLabel}}" onClick="{{r.toggle}}"></button></td>
+<td><button class="pp-btn pp-btn--ghost pp-btn--sm" onClick="{{r.edit}}">Edit</button></td>
+</tr></sc-for>
+</tbody></table></div>
+<div class="m-only m-list">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<div class="m-item" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px"><div style="min-width: 0"><div style="font-weight: 500">{{r.name}}</div><div style="font-size: 12px; color: var(--ink-3)">{{r.brand}} · {{r.cat}}</div></div><span class="{{r.stCls}}">{{r.status}}</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap"><span class="pp-num" style="font-weight: 600">{{r.range}}</span><span class="pp-card__meta"><span class="pp-dots"><sc-for list="{{r.dots}}" as="d" hint-placeholder-count="2"><i class="{{d}}"></i></sc-for></span>{{r.stores}}</span><span class="{{r.freshCls}}"><i></i>{{r.fresh}}</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-2)"><button class="{{r.swCls}}" role="switch" aria-checked="{{r.visible}}" aria-label="{{r.swLabel}}" onClick="{{r.toggle}}"></button>Tampil di situs</span><button class="pp-btn pp-btn--secondary pp-btn--sm" onClick="{{r.edit}}">Edit kurasi</button></div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 20px 0; font-size: 14px; color: var(--ink-2)">Tidak ada produk yang cocok. Coba kata kunci lain atau hapus filter.</p></sc-if>
+</section>
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: var(--ink-3)">API Shopee hanya mengirim judul, gambar utama, dan harga. Spesifikasi dan alasan rekomendasi diisi manual di sini.</p>
+</sc-if>
+
+<sc-if value="{{isSync}}" hint-placeholder-val="{{ false }}">
+<div class="adm-head"><div><span class="pp-mono" style="color: var(--ink-3)">Job terjadwal · zona waktu WIB</span><h1>Jadwal job</h1></div><button class="pp-btn pp-btn--secondary pp-btn--sm" onClick="{{goQueue}}">Buka antrian · {{queueCount}}</button></div>
+<div class="cols even">
+<sc-for list="{{jobs}}" as="j" hint-placeholder-count="2">
+<section class="panel">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span class="pp-mono" style="color: var(--ink-3)">{{j.kicker}}</span><div style="display: flex; align-items: center; gap: 10px"><span class="{{j.stCls}}">{{j.status}}</span><button class="{{j.swCls}}" role="switch" aria-checked="{{j.activeStr}}" aria-label="{{j.swLabel}}" onClick="{{j.toggle}}"></button></div></div>
+<div><h2 style="font-size: 18px">{{j.title}}</h2><p style="margin: 4px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-2)">{{j.desc}}</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{j.stats}}" as="t" hint-placeholder-count="3"><div class="{{t.cls}}" style="min-height: 72px; padding: 12px"><span>{{t.label}}</span><b style="font-size: 20px; line-height: 24px">{{t.value}}</b></div></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{j.params}}" as="p" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding: 6px 0; border-bottom: 0.5px solid var(--line)"><span style="color: var(--ink-3)">{{p.k}}</span><span style="text-align: right">{{p.v}}</span></div></sc-for>
+</div>
+<sc-if value="{{j.hasRule}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px"><div style="flex-grow: 1"><div style="font-size: 14px; font-weight: 500">Terapkan langsung perubahan harga ≤ 20%</div><div style="font-size: 12px; color: var(--ink-3)">Supaya harga tetap segar. Perubahan lebih besar, judul, gambar, dan toko tetap masuk antrian.</div></div><button class="{{j.ruleCls}}" role="switch" aria-checked="{{j.ruleStr}}" aria-label="Terapkan langsung perubahan harga kecil" onClick="{{j.toggleRule}}"></button></div></sc-if>
+<p class="pp-mono" style="margin: 0; color: var(--ink-3)">{{j.lastRun}}</p>
+<button class="pp-btn pp-btn--secondary pp-btn--block" onClick="{{j.run}}">{{j.runLabel}}</button>
+</section>
+</sc-for>
+</div>
+<div class="cols even">
+<section class="panel">
+<h2>Aturan data</h2>
+<div style="display: flex; align-items: center; gap: 12px"><div style="flex-grow: 1"><div style="font-size: 14px; font-weight: 500">Sembunyikan produk yang hilang dari API</div><div style="font-size: 12px; color: var(--ink-3)">Ditampilkan lagi otomatis saat muncul di sinkronisasi berikutnya</div></div><button class="{{hideMissingCls}}" role="switch" aria-checked="{{hideMissingStr}}" aria-label="Sembunyikan produk yang hilang" onClick="{{toggleHideMissing}}"></button></div>
+<label class="pp-field">Tandai harga lama setelah (jam)<input class="pp-input" type="number" min="6" max="72" value="{{staleHours}}" onChange="{{setStale}}"></label>
+<label class="pp-field">Pakai "mulai dari" jika harga tertinggi lebih dari (× harga terendah)<input class="pp-input" type="number" step="0.1" min="1.2" max="3" value="{{rangeRatio}}" onChange="{{setRatio}}"></label>
+</section>
+<section class="panel">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2>TikTok Shop dan Tokopedia</h2><span class="st off">Tahap berikutnya</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-2)">Rencananya lewat affiliate network seperti Involve Asia. Badge platform dan token warnanya sudah disiapkan di design system.</p>
+</section>
+</div>
+<section class="panel">
+<h2>Log sinkronisasi</h2>
+<div class="tbl-wrap d-only"><table class="tbl"><thead><tr><th>Waktu</th><th>Sumber</th><th>Status</th><th class="num">Diperbarui</th><th class="num">Hilang</th><th class="num">Durasi</th><th>Catatan</th></tr></thead><tbody>
+<sc-for list="{{logs}}" as="l" hint-placeholder-count="5"><tr><td class="pp-mono">{{l.time}}</td><td>{{l.src}}</td><td><span class="{{l.stCls}}">{{l.status}}</span></td><td class="num">{{l.updated}}</td><td class="num">{{l.missing}}</td><td class="num">{{l.dur}}</td><td style="color: var(--ink-2)">{{l.note}}</td></tr></sc-for>
+</tbody></table></div>
+<div class="m-only m-list">
+<sc-for list="{{logs}}" as="l" hint-placeholder-count="5">
+<div class="m-item" style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><div><span style="font-weight: 500">{{l.src}}</span><span class="pp-mono" style="color: var(--ink-3)"> · {{l.time}}</span></div><span class="{{l.stCls}}">{{l.status}}</span></div>
+<div class="pp-mono" style="color: var(--ink-3)">Diperbarui {{l.updated}} · hilang {{l.missing}} · {{l.dur}}</div>
+<div style="font-size: 13px; line-height: 18px; color: var(--ink-2)">{{l.note}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isQueue}}" hint-placeholder-val="{{ false }}">
+<div class="adm-head"><div><span class="pp-mono" style="color: var(--ink-3)">Hasil job Cari produk baru dan Perbarui data</span><h1>Antrian persetujuan</h1></div><span class="pp-mono" style="color: var(--ink-3)">{{queueCount}} menunggu</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<div class="pp-chips"><sc-for list="{{qFilters}}" as="f" hint-placeholder-count="4"><button class="{{f.cls}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<small> {{f.count}}</small></button></sc-for></div>
+<button class="pp-btn pp-btn--ghost pp-btn--sm" onClick="{{selectAll}}">{{selectAllLabel}}</button>
+</div>
+<sc-if value="{{hasSelection}}" hint-placeholder-val="{{ false }}">
+<div class="panel" style="position: sticky; top: 12px; z-index: 3; flex-direction: row; align-items: center; gap: 10px; padding: 10px 10px 10px 18px; border-radius: 999px; flex-wrap: wrap; background: var(--g-card-strong)">
+<span style="flex-grow: 1; font-size: 14px; font-weight: 500">{{selText}}</span>
+<button class="pp-btn pp-btn--ghost pp-btn--sm" onClick="{{clearSel}}">Batal pilih</button>
+<button class="pp-btn pp-btn--secondary pp-btn--sm" onClick="{{bulkDiscard}}">Buang</button>
+<button class="pp-btn pp-btn--primary pp-btn--sm" onClick="{{bulkApprove}}">Setujui tanpa edit</button>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{queue}}" as="q" hint-placeholder-count="4">
+<article class="panel" style="{{q.cardStyle}}">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<button role="checkbox" aria-checked="{{q.selStr}}" aria-label="Pilih {{q.title}}" onClick="{{q.toggleSel}}" style="{{q.boxStyle}}"><sc-if value="{{q.sel}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.5 6.5l2.5 2.5 4.5-5"></path></svg></sc-if></button>
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="{{q.kindCls}}">{{q.kind}}</span><sc-for list="{{q.flags}}" as="f" hint-placeholder-count="1"><span class="{{f.cls}}">{{f.text}}</span></sc-for></div>
+<div><div style="font-size: 16px; font-weight: 500">{{q.title}}</div><div style="font-size: 12px; color: var(--ink-3); margin-top: 2px">{{q.meta}}</div></div>
+<sc-for list="{{q.lines}}" as="l" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding: 6px 0; border-top: 0.5px solid var(--line); flex-wrap: wrap"><span style="color: var(--ink-2)">{{l.k}}</span><span style="text-align: right"><span style="color: var(--ink-3); text-decoration: line-through">{{l.old}}</span><span style="color: var(--ink-3)">{{l.arrow}}</span><span class="pp-num" style="font-weight: 500">{{l.v}}</span></span></div></sc-for>
+<sc-if value="{{q.hasNote}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-2)">{{q.note}}</p></sc-if>
+</div>
+</div>
+<div style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap">
+<button class="pp-btn pp-btn--ghost pp-btn--sm" onClick="{{q.discard}}">Buang</button>
+<button class="pp-btn pp-btn--secondary pp-btn--sm" onClick="{{q.edit}}">Edit lalu setujui</button>
+<button class="pp-btn pp-btn--primary pp-btn--sm" onClick="{{q.approve}}">Setujui</button>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{queueEmpty}}" hint-placeholder-val="{{ false }}"><section class="panel" style="align-items: flex-start"><h2>Antrian kosong</h2><p style="margin: 0; font-size: 14px; color: var(--ink-2)">Tidak ada item di filter ini. Item baru muncul setelah job berikutnya berjalan, atau jalankan manual dari Jadwal job.</p><button class="pp-btn pp-btn--secondary pp-btn--sm" onClick="{{goSync}}">Ke Jadwal job</button></section></sc-if>
+<sc-if value="{{hasHistory}}" hint-placeholder-val="{{ false }}">
+<section class="panel">
+<h2>Keputusan terbaru</h2>
+<sc-for list="{{history}}" as="h" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 12px; font-size: 13px; padding: 8px 0; border-top: 0.5px solid var(--line)"><span class="{{h.cls}}">{{h.label}}</span><span style="flex-grow: 1">{{h.title}}</span><button class="pp-btn pp-btn--ghost pp-btn--sm" onClick="{{h.undo}}">Urungkan</button></div></sc-for>
+</section>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isMore}}" hint-placeholder-val="{{ false }}">
+<div class="adm-head"><div><span class="pp-mono" style="color: var(--ink-3)">Menu lainnya</span><h1>Lainnya</h1></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{moreItems}}" as="m" hint-placeholder-count="2"><button class="panel m-link" onClick="{{m.pick}}"><div><div style="font-size: 16px; font-weight: 500">{{m.label}}</div><div style="font-size: 13px; line-height: 18px; color: var(--ink-3); margin-top: 2px">{{m.sub}}</div></div><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M8 4l6 6-6 6"></path></svg></button></sc-for>
+</div>
+<div class="panel" style="gap: 4px"><span style="font-size: 14px; font-weight: 500">Masuk sebagai Rani · Editor</span><span style="font-size: 12px; line-height: 16px; color: var(--ink-3)">Data contoh, bukan data live.</span></div>
+</sc-if>
+
+<sc-if value="{{isRevenue}}" hint-placeholder-val="{{ false }}">
+<button class="m-only pp-btn pp-btn--ghost pp-btn--sm" onClick="{{goMore}}" style="align-self: flex-start; padding: 0 4px; margin-bottom: -8px">← Lainnya</button>
+<div class="adm-head"><div><span class="pp-mono" style="color: var(--ink-3)">7 hari terakhir</span><h1>Klik dan komisi</h1></div></div>
+<div class="kpis">
+<div class="kpi"><span>Klik ke Shopee</span><b>3.106</b><small>65% dari total klik</small></div>
+<div class="kpi"><span>Klik ke Lazada</span><b>1.706</b><small>35% dari total klik</small></div>
+<div class="kpi"><span>Estimasi komisi Shopee</span><b>Rp842 rb</b><small>Menunggu konfirmasi</small></div>
+<div class="kpi"><span>Estimasi komisi Lazada</span><b>Rp442 rb</b><small>Menunggu konfirmasi</small></div>
+</div>
+<div class="cols">
+<section class="panel">
+<h2>Per kategori</h2>
+<div class="tbl-wrap d-only"><table class="tbl" style="min-width: 480px"><thead><tr><th>Kategori</th><th class="num">Klik</th><th class="num">Pembelian tercatat</th><th class="num">Estimasi komisi</th></tr></thead><tbody>
+<tr><td>Sepatu lari</td><td class="num">3.214</td><td class="num">58</td><td class="num">Rp986.000</td></tr>
+<tr><td>Atasan</td><td class="num">812</td><td class="num">31</td><td class="num">Rp142.000</td></tr>
+<tr><td>Bawahan</td><td class="num">501</td><td class="num">17</td><td class="num">Rp104.000</td></tr>
+<tr><td>Aksesori</td><td class="num">285</td><td class="num">12</td><td class="num">Rp52.000</td></tr>
+</tbody></table></div>
+<div class="m-only m-list">
+<sc-for list="{{revCats}}" as="c" hint-placeholder-count="4">
+<div class="m-item" style="display: flex; justify-content: space-between; gap: 10px"><div><div style="font-weight: 500">{{c.name}}</div><div class="pp-mono" style="color: var(--ink-3)">{{c.buys}} pembelian tercatat</div></div><div style="text-align: right"><div class="pp-num" style="font-weight: 600">{{c.comm}}</div><div class="pp-mono" style="color: var(--ink-3)">{{c.clicks}} klik</div></div></div>
+</sc-for>
+</div>
+</section>
+<section class="panel">
+<h2>Asal klik</h2>
+<sc-for list="{{sourcesClick}}" as="b" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>{{b.label}}</span><span class="pp-mono">{{b.pct}}%</span></div><div class="hbar"><i style="{{b.style}}"></i></div></div></sc-for>
+</section>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: var(--ink-3)">Estimasi dihitung dari rata-rata rate komisi per kategori. Angka final mengikuti laporan di dashboard Shopee Affiliate dan Lazada Affiliate.</p>
+</sc-if>
+
+<sc-if value="{{isBrand}}" hint-placeholder-val="{{ false }}">
+<button class="m-only pp-btn pp-btn--ghost pp-btn--sm" onClick="{{goMore}}" style="align-self: flex-start; padding: 0 4px; margin-bottom: -8px">← Lainnya</button>
+<div class="adm-head"><div><span class="pp-mono" style="color: var(--ink-3)">Berlaku untuk seluruh situs</span><h1>Brand dan tampilan</h1></div></div>
+<div class="cols">
+<section class="panel">
+<label class="pp-field">Nama situs<input class="pp-input" value="{{name}}" onChange="{{setName}}" maxlength="24"></label>
+<label class="pp-field">Logo (gambar persegi, minimal 128 px)<input type="file" accept="image/png,image/jpeg,image/svg+xml" onChange="{{setLogo}}" style="font-size: 13px; color: var(--ink-2)"></label>
+<div class="pp-field">Nuansa warna aksen<div class="pp-swatches"><sc-for list="{{swatches}}" as="s" hint-placeholder-count="5"><button class="pp-swatch" aria-label="{{s.label}}" aria-pressed="{{s.on}}" style="{{s.style}}" onClick="{{s.pick}}"></button></sc-for></div></div>
+<div class="pp-field">Tampilan default<div class="pp-chips"><sc-for list="{{themes}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></div>
+<label class="pp-field">Teks disclosure affiliate<textarea class="pp-input" rows="3" onChange="{{setDisc}}" style="height: auto; padding: 10px 12px; resize: vertical; line-height: 20px">{{disclosure}}</textarea></label>
+<button class="pp-btn pp-btn--primary" onClick="{{saveBrand}}" style="align-self: flex-start">Simpan perubahan</button>
+</section>
+<section class="panel">
+<span class="pp-mono" style="color: var(--ink-3)">Pratinjau</span>
+<span class="pp-logo"><span class="pp-logo__mark"><sc-if value="{{hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{logo}}" alt=""></sc-if><sc-if value="{{noLogo}}" hint-placeholder-val="{{ true }}">{{initial}}</sc-if></span><span>{{name}}</span></span>
+<article class="pp-card">
+<div class="pp-card__img" style="aspect-ratio: 16/9"><span class="pp-card__rank">Paling cocok</span><svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="width: 50%"><path d="M8 44c0-6 3-10 8-12l18-6 10-14c2-3 6-3 8 0l6 8c6 6 16 9 30 11 12 2 24 6 24 13v4c0 3-2 5-5 5H13c-3 0-5-2-5-5z"></path><path d="M8 48h106"></path></svg></div>
+<div><p class="pp-card__brand">Nike</p><p class="pp-card__name">Pegasus 41</p></div>
+<p class="pp-card__price pp-num">Rp1,8–2,1 jt</p>
+<div class="pp-card__why">Bantalan empuk, pas untuk easy run 3x seminggu</div>
+<span class="pp-fresh"><i></i>dicek 4 jam lalu</span>
+</article>
+<div class="pp-disclosure"><p style="margin: 0">{{disclosure}}</p></div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{qEditing}}" hint-placeholder-val="{{ false }}">
+<div class="drawer" role="dialog" aria-label="Edit lalu setujui">
+<div style="display: flex; justify-content: space-between; align-items: center"><div><span class="pp-mono" style="color: var(--ink-3)">{{qe.kind}}</span><div style="font-size: 18px; font-weight: 500">{{qe.title}}</div></div><button class="pp-btn pp-btn--ghost" aria-label="Tutup" onClick="{{closeQEdit}}" style="width: 44px; height: 44px; padding: 0"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"></path></svg></button></div>
+<sc-for list="{{qe.fields}}" as="f" hint-placeholder-count="4"><label class="pp-field">{{f.label}}<input class="pp-input" value="{{f.value}}" onChange="{{f.set}}" placeholder="{{f.ph}}"></label></sc-for>
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: var(--ink-3)">{{qe.hint}}</p>
+<sc-if value="{{qeError}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 13px; color: var(--danger)">Nama tampilan dan alasan singkat wajib diisi.</p></sc-if>
+<div style="display: flex; gap: 8px; margin-top: auto"><button class="pp-btn pp-btn--primary" onClick="{{saveQEdit}}" style="flex-grow: 1">Simpan dan setujui</button><button class="pp-btn pp-btn--secondary" onClick="{{closeQEdit}}">Batal</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
+<div class="drawer" role="dialog" aria-label="Edit kurasi produk">
+<div style="display: flex; justify-content: space-between; align-items: center"><div><span class="pp-mono" style="color: var(--ink-3)">{{ed.brand}}</span><div style="font-size: 18px; font-weight: 500">{{ed.name}}</div></div><button class="pp-btn pp-btn--ghost" aria-label="Tutup" onClick="{{closeEdit}}" style="width: 44px; height: 44px; padding: 0"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"></path></svg></button></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<label class="pp-field">Bantalan (0–10)<input class="pp-input" type="number" step="0.5" min="0" max="10" value="{{ed.cushion}}" onChange="{{ed.setCushion}}"></label>
+<label class="pp-field">Berat (g)<input class="pp-input" type="number" value="{{ed.weight}}" onChange="{{ed.setWeight}}"></label>
+<label class="pp-field">Drop (mm)<input class="pp-input" type="number" value="{{ed.drop}}" onChange="{{ed.setDrop}}"></label>
+<label class="pp-field">Kategori<input class="pp-input" value="{{ed.cat}}" readonly></label>
+</div>
+<label class="pp-field">Cocok untuk<input class="pp-input" value="{{ed.use}}" onChange="{{ed.setUse}}" placeholder="Easy run, 5–21K"></label>
+<label class="pp-field">Alasan singkat di kartu<textarea class="pp-input" rows="3" onChange="{{ed.setWhy}}" style="height: auto; padding: 10px 12px; line-height: 20px; resize: vertical" placeholder="Bantalan empuk, pas untuk easy run">{{ed.why}}</textarea></label>
+<sc-if value="{{edError}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 13px; color: var(--danger)">Isi bantalan, berat, dan alasan singkat sebelum menyimpan.</p></sc-if>
+<div style="display: flex; gap: 8px; margin-top: auto"><button class="pp-btn pp-btn--primary" onClick="{{saveEdit}}" style="flex-grow: 1">Simpan kurasi</button><button class="pp-btn pp-btn--secondary" onClick="{{closeEdit}}">Batal</button></div>
+</div>
+</sc-if>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Brand"},"accent":{"editor":"enum","options":["sage","clay","plum","teal","ink"],"default":"sage","section":"Brand"},"brandName":{"editor":"text","default":"pacepick","section":"Brand"},"$preview":{"width":390,"height":844}}'>
+var ACC = {
+  sage: { label: "Sage", light: ["#3f6b4a", "#dde5da", "#26331f"], dark: ["#9cc5a3", "#243024", "#cfe0cb"] },
+  clay: { label: "Clay", light: ["#94512f", "#eadbd0", "#3f2617"], dark: ["#e3a982", "#3a2a20", "#ebd3c2"] },
+  plum: { label: "Plum", light: ["#6b4463", "#e7dce4", "#3a2335"], dark: ["#d3a6c8", "#352533", "#ecd6e6"] },
+  teal: { label: "Teal", light: ["#2b6767", "#d6e6e4", "#173838"], dark: ["#8cc8c4", "#1d3332", "#cde7e4"] },
+  ink:  { label: "Ink",  light: ["#1a1a1a", "#e4e2dc", "#33322d"], dark: ["#f2f2ee", "#2a2926", "#e0ded7"] }
+};
+var NF = new Intl.NumberFormat("id-ID");
+function P(id, brand, name, cat, range, dots, stores, h, opts) {
+  return Object.assign({ id: id, brand: brand, name: name, cat: cat, range: range, dots: dots, stores: stores, h: h, visible: true, missing: false, cushion: "", weight: "", drop: "", use: "", why: "" }, opts || {});
+}
+var PRODUCTS = [
+  P(1, "Nike", "Pegasus 41", "Sepatu lari", "Rp1,8–2,1 jt", ["is-shopee", "is-lazada"], 3, 4, { cushion: 8.5, weight: 280, drop: 10, use: "Easy run, 5–21K", why: "Bantalan empuk, pas untuk easy run" }),
+  P(2, "ASICS", "Novablast 4", "Sepatu lari", "Rp1,9–2,2 jt", ["is-shopee", "is-lazada"], 2, 5, { cushion: 9, weight: 255, drop: 8, use: "Easy run dan tempo", why: "Memantul, enak untuk tempo santai" }),
+  P(3, "New Balance", "Fresh Foam X 880v14", "Sepatu lari", "Rp2,0–2,3 jt", ["is-lazada"], 2, 7, { cushion: 8, weight: 300, drop: 6, use: "Mileage tinggi", why: "Awet, upper lega" }),
+  P(4, "Adidas", "Adizero SL2", "Sepatu lari", "Rp1,3–1,7 jt", ["is-shopee", "is-lazada"], 4, 3, { cushion: 7, weight: 230, drop: 8, use: "Latihan kecepatan", why: "Ringan, untuk latihan cepat" }),
+  P(5, "Salomon", "Speedcross 6", "Sepatu lari", "Rp2,2–2,6 jt", ["is-shopee", "is-lazada"], 2, 5, { cushion: 6.5, weight: 298, drop: 10, use: "Trail berlumpur", why: "Grip agresif untuk trail" }),
+  P(6, "Nike", "Revolution 7", "Sepatu lari", "Rp699–749 rb", ["is-shopee", "is-lazada"], 2, 4, { cushion: 6, weight: 270, drop: 10, use: "Pemula, di bawah 5K", why: "Hemat untuk mulai rutin" }),
+  P(7, "Ortuseight", "Hyperglide 2.0", "Sepatu lari", "Rp549–629 rb", ["is-shopee"], 2, 6, { cushion: 6, weight: 290, drop: 10, use: "Lari pendek harian", why: "Lokal, nyaman untuk lari pendek" }),
+  P(8, "Nike", "Dri-FIT Miler", "Atasan", "Rp349–429 rb", ["is-shopee", "is-lazada"], 3, 5),
+  P(9, "Adidas", "Own The Run Tee", "Atasan", "Rp329–399 rb", ["is-shopee"], 2, 30, { visible: false, missing: true, why: "Bahan ringan, cepat kering" }),
+  P(10, "2XU", "Core Compression Tights", "Bawahan", "Rp899 rb–1,1 jt", ["is-lazada"], 1, 52, { why: "Kompresi untuk long run" }),
+  P(11, "Ortuseight", "Running Socks", "Aksesori", "Rp49–59 rb", ["is-shopee"], 2, 8)
+];
+var CHART7 = [["Kam", 410, 230], ["Jum", 460, 250], ["Sab", 620, 330], ["Min", 700, 380], ["Sen", 330, 190], ["Sel", 280, 160], ["Rab", 306, 166]];
+var CHART30 = [["Mg 1", 2900, 1610], ["Mg 2", 3150, 1720], ["Mg 3", 3380, 1840], ["Mg 4", 3106, 1706]];
+var BASEQ = [
+  { id: "n1", kind: "new", title: "ASICS Gel-Nimbus 26", brand: "ASICS", cat: "Sepatu lari", job: "Cari produk baru", time: "Hari ini 02:04", flags: [["Belum ada spesifikasi", "st warn"]],
+    lines: [["Shopee · ASICS Official Store", "", "Rp2.599.000"], ["Lazada · LazMall ASICS", "", "Rp2.699.000"]], note: "Cocok untuk kata kunci “sepatu lari ASICS”. Rating toko 4,9, terjual 1,2 rb." },
+  { id: "n2", kind: "new", title: "Puma Velocity Nitro 3", brand: "Puma", cat: "Sepatu lari", job: "Cari produk baru", time: "Hari ini 02:04", flags: [],
+    lines: [["Shopee · PUMA Official Store", "", "Rp1.399.000"], ["Lazada · LazMall PUMA", "", "Rp1.599.000"]], note: "Merek baru di katalog. Rating toko 4,8, terjual 640." },
+  { id: "n3", kind: "new", title: "Nike Pegasus 41 Women", brand: "Nike", cat: "Sepatu lari", job: "Cari produk baru", time: "Hari ini 02:05", flags: [["Kemungkinan duplikat", "st err"]],
+    lines: [["Shopee · Nike Official Store", "", "Rp1.799.000"]], note: "Mirip Pegasus 41 yang sudah ada. Saran: setujui sebagai varian wanita, bukan produk baru." },
+  { id: "n4", kind: "new", title: "Kaos Lari Dry Fit Polos", brand: "Tanpa merek", cat: "Atasan", job: "Cari produk baru", time: "Hari ini 02:06", flags: [["Listing berkualitas rendah", "st err"]],
+    lines: [["Shopee · Grosir Olahraga 88", "", "Rp39.000"]], note: "Judul generik, gambar tidak jelas, rating toko 4,5. Disarankan dibuang." },
+  { id: "u1", kind: "update", title: "Adidas Adizero SL2", brand: "Adidas", cat: "Sepatu lari", job: "Perbarui data", time: "Hari ini 06:03", flags: [["Harga turun 23%", "st warn"]],
+    lines: [["Harga Shopee · adidas Official Store", "Rp1.299.000", "Rp999.000"]], note: "Perubahan di atas 20% ditahan. Bisa jadi flash sale: setujui kalau harga dipastikan berlaku." },
+  { id: "u2", kind: "update", title: "ASICS Novablast 4", brand: "ASICS", cat: "Sepatu lari", job: "Perbarui data", time: "Hari ini 06:04", flags: [],
+    lines: [["Judul dari toko", "ASICS Novablast 4 Men", "ASICS Novablast 4 – Black/Grey"], ["Gambar utama", "novablast4-1.jpg", "novablast4-blkgry.jpg"]], note: "" },
+  { id: "u3", kind: "update", title: "Ortuseight Hyperglide 2.0", brand: "Ortuseight", cat: "Sepatu lari", job: "Perbarui data", time: "Hari ini 06:05", flags: [["Toko hilang dari API", "st warn"]],
+    lines: [["Toko · Sneakers Lokal", "Rp629.000", "Tidak ditemukan"]], note: "Usulan: sembunyikan toko ini sampai muncul lagi." },
+  { id: "u4", kind: "update", title: "Nike Dri-FIT Miler", brand: "Nike", cat: "Atasan", job: "Perbarui data", time: "Hari ini 06:06", flags: [],
+    lines: [["Toko baru · Lazada LazMall Nike", "", "Rp379.000"]], note: "" }
+];
+var RUNQ = {
+  discover: { id: "n5", kind: "new", title: "Brooks Ghost 16", brand: "Brooks", cat: "Sepatu lari", job: "Cari produk baru", time: "Baru saja", flags: [["Belum ada spesifikasi", "st warn"]],
+    lines: [["Lazada · LazMall Brooks", "", "Rp2.299.000"]], note: "Cocok untuk kata kunci “sepatu lari daily trainer”. Rating toko 4,9." },
+  refresh: { id: "u5", kind: "update", title: "New Balance Fresh Foam X 880v14", brand: "New Balance", cat: "Sepatu lari", job: "Perbarui data", time: "Baru saja", flags: [["Harga naik 25%", "st warn"]],
+    lines: [["Harga Lazada · LazMall New Balance", "Rp1.999.000", "Rp2.499.000"]], note: "Kemungkinan promo berakhir. Setujui agar harga di situs tetap jujur." }
+};
+class Component extends DCLogic {
+  flash(text) {
+    var self = this;
+    this.setState({ toast: text });
+    clearTimeout(this._t);
+    this._t = setTimeout(function () { self.setState({ toast: "" }); }, 2200);
+  }
+  renderVals() {
+    var s = this.state || {};
+    var self = this;
+    var theme = s.theme || this.props.theme || "light";
+    var mode = theme === "dark" ? "dark" : "light";
+    var accent = s.accent || this.props.accent || "sage";
+    if (!ACC[accent]) accent = "sage";
+    var a = ACC[accent][mode];
+    var name = s.name != null ? s.name : (this.props.brandName || "pacepick");
+    var tab = s.tab || "overview";
+    var edits = s.edits || {};
+    var vis = s.vis || {};
+    var stale = s.stale || 24;
+    var products = PRODUCTS.map(function (p) {
+      var x = Object.assign({}, p, edits[p.id] || {});
+      if (vis[p.id] != null) x.visible = vis[p.id];
+      x.needSpec = x.cat === "Sepatu lari" ? !(x.cushion && x.weight && x.why) : !x.why;
+      x.isStale = x.h >= stale;
+      return x;
+    });
+    var needSpec = products.filter(function (p) { return p.needSpec; }).length;
+    var hiddenN = products.filter(function (p) { return !p.visible; }).length;
+    var staleN = products.filter(function (p) { return p.isStale; }).length;
+    var range = s.range || "7";
+    var chart = range === "7" ? CHART7 : CHART30;
+    var max = Math.max.apply(null, chart.map(function (c) { return c[1] + c[2]; }));
+    var sync = s.sync || {};
+    var logs = (s.newLogs || []).concat([
+      { time: "Hari ini 12:15", src: "Lazada", status: "Gagal", stCls: "st err", updated: "0", missing: "–", dur: "4 dtk", note: "Rate limit (429), dicoba lagi 13:15" },
+      { time: "Hari ini 06:15", src: "Lazada", status: "Sukses", stCls: "st ok", updated: "486", missing: "0", dur: "1 mnt 12 dtk", note: "" },
+      { time: "Hari ini 06:00", src: "Shopee", status: "Sukses", stCls: "st ok", updated: "1.204", missing: "9", dur: "2 mnt 40 dtk", note: "9 produk disembunyikan sementara" },
+      { time: "Kemarin 18:15", src: "Lazada", status: "Sukses", stCls: "st ok", updated: "479", missing: "1", dur: "1 mnt 05 dtk", note: "" },
+      { time: "Kemarin 18:00", src: "Shopee", status: "Sukses", stCls: "st ok", updated: "1.198", missing: "2", dur: "2 mnt 31 dtk", note: "" }
+    ]);
+    var cf = s.cf || "all", q = (s.q || "").toLowerCase();
+    var CF = [["all", "Semua", function () { return true; }], ["spec", "Perlu spesifikasi", function (p) { return p.needSpec; }], ["hidden", "Disembunyikan", function (p) { return !p.visible; }], ["stale", "Harga lama", function (p) { return p.isStale; }]];
+    var cfn = CF.filter(function (f) { return f[0] === cf; })[0][2];
+    var rows = products.filter(cfn).filter(function (p) { return !q || (p.brand + " " + p.name).toLowerCase().indexOf(q) >= 0; }).map(function (p) {
+      var st = !p.visible ? (p.missing ? ["Hilang dari API", "st warn"] : ["Disembunyikan", "st off"]) : p.needSpec ? ["Perlu spesifikasi", "st warn"] : ["Tampil", "st ok"];
+      return { name: p.name, brand: p.brand, cat: p.cat, range: p.range, dots: p.dots, stores: p.stores + " toko",
+        fresh: p.h < 24 ? "dicek " + p.h + " jam lalu" : "dicek " + Math.round(p.h / 24) + " hari lalu", freshCls: p.isStale ? "pp-fresh is-stale" : "pp-fresh",
+        status: st[0], stCls: st[1], visible: p.visible ? "true" : "false", swCls: p.visible ? "switch is-on" : "switch",
+        swLabel: (p.visible ? "Sembunyikan " : "Tampilkan ") + p.name,
+        toggle: function () { var v = Object.assign({}, vis); v[p.id] = !p.visible; self.setState({ vis: v }); self.flash(p.name + (p.visible ? " disembunyikan" : " ditampilkan")); },
+        edit: function () { self.setState({ editId: p.id, draft: { cushion: p.cushion, weight: p.weight, drop: p.drop, use: p.use, why: p.why }, edError: false }); } };
+    });
+    var ed = null;
+    if (s.editId) {
+      var ep = products.filter(function (p) { return p.id === s.editId; })[0];
+      var dr = s.draft || {};
+      function setter(k) { return function (e) { var d = Object.assign({}, self.state.draft); d[k] = e.target.value; self.setState({ draft: d, edError: false }); }; }
+      ed = { brand: ep.brand, name: ep.name, cat: ep.cat, cushion: dr.cushion, weight: dr.weight, drop: dr.drop, use: dr.use, why: dr.why,
+        setCushion: setter("cushion"), setWeight: setter("weight"), setDrop: setter("drop"), setUse: setter("use"), setWhy: setter("why") };
+    }
+    function srcCard(key, platform, title, schedule, updated, missing, last, statusTxt, stCls) {
+      var running = sync[key] === "running";
+      return { platform: platform, badge: "pp-badge is-" + key, title: title, schedule: schedule,
+        updated: sync[key] === "done" ? (key === "shopee" ? "1.211" : "488") : updated, missing: sync[key] === "done" ? (key === "shopee" ? "7" : "0") : missing,
+        last: sync[key] === "done" ? "Baru saja" : last,
+        status: running ? "Berjalan" : sync[key] === "done" ? "Sukses" : statusTxt, stCls: running ? "st off" : sync[key] === "done" ? "st ok" : stCls,
+        runLabel: running ? "Sedang menyinkronkan…" : "Jalankan sekarang",
+        run: function () {
+          if (running) return;
+          var m = Object.assign({}, self.state.sync || {}); m[key] = "running"; self.setState({ sync: m });
+          setTimeout(function () {
+            var m2 = Object.assign({}, self.state.sync || {}); m2[key] = "done";
+            var entry = { time: "Baru saja", src: platform, status: "Sukses", stCls: "st ok", updated: key === "shopee" ? "1.211" : "488", missing: key === "shopee" ? "7" : "0", dur: key === "shopee" ? "2 mnt 18 dtk" : "58 dtk", note: "Dijalankan manual" };
+            self.setState({ sync: m2, newLogs: [entry].concat(self.state.newLogs || []) });
+            self.flash("Sinkronisasi " + platform + " selesai");
+          }, 1800);
+        } };
+    }
+    var decided = s.decided || {};
+    var allQ = (s.extraQ || []).concat(BASEQ);
+    var pending = allQ.filter(function (q) { return !decided[q.id]; });
+    var qf = s.qf || "all";
+    var QF = [["all", "Semua", function () { return true; }], ["new", "Produk baru", function (q) { return q.kind === "new"; }], ["update", "Pembaruan data", function (q) { return q.kind === "update"; }], ["flag", "Perlu perhatian", function (q) { return q.flags.length > 0; }]];
+    var qfn = QF.filter(function (f) { return f[0] === qf; })[0][2];
+    var shown = pending.filter(qfn);
+    var selMap = s.qsel || {};
+    var selIds = pending.filter(function (q) { return selMap[q.id]; }).map(function (q) { return q.id; });
+    function decide(ids, action, label) {
+      var d = Object.assign({}, self.state.decided || {});
+      var order = (self.state.histOrder || []).slice();
+      ids.forEach(function (id) { d[id] = action; order.unshift(id); });
+      var m = Object.assign({}, self.state.qsel || {}); ids.forEach(function (id) { delete m[id]; });
+      self.setState({ decided: d, histOrder: order, qsel: m, qEditId: null });
+      self.flash(label);
+    }
+    var qEd = null;
+    if (s.qEditId) {
+      var qi = allQ.filter(function (q) { return q.id === s.qEditId; })[0];
+      var qd = s.qDraft || {};
+      var setQ = function (k) { return function (e) { var d2 = Object.assign({}, self.state.qDraft); d2[k] = e.target.value; self.setState({ qDraft: d2, qeError: false }); }; };
+      var fields = qi.kind === "new"
+        ? [["name", "Nama tampilan", "Merek + model"], ["cat", "Kategori", "Sepatu lari"], ["why", "Alasan singkat di kartu", "Bantalan empuk untuk long run"], ["cushion", "Bantalan (0–10)", "8"], ["weight", "Berat (g)", "290"]]
+        : [["name", "Nama tampilan", "Merek + model"]].concat(qi.lines.map(function (l, i) { return ["v" + i, l[0] + " (nilai baru)", l[2]]; })).concat([["why", "Catatan untuk riwayat", "Contoh: harga flash sale sampai 15 Nov"]]);
+      qEd = { kind: qi.kind === "new" ? "Produk baru" : "Pembaruan data", title: qi.title,
+        hint: qi.kind === "new" ? "Produk yang disetujui tanpa spesifikasi akan tampil dengan status Perlu spesifikasi di Katalog." : "Nilai yang kamu ubah di sini yang akan diterapkan ke situs.",
+        fields: fields.map(function (f) { return { label: f[1], ph: f[2], value: qd[f[0]] != null ? qd[f[0]] : "", set: setQ(f[0]) }; }) };
+    }
+    var histOrder = (s.histOrder || []).filter(function (id) { return decided[id]; });
+    var ACT = { approved: ["Disetujui", "st ok"], edited: ["Disetujui dengan edit", "st ok"], discarded: ["Dibuang", "st off"] };
+    var jobs = s.jobs || {};
+    function job(key, kicker, title, desc, stats, params, lastRun, hasRule) {
+      var running = jobs[key] === "running", active = !(s.jobOff && s.jobOff[key]);
+      return { kicker: kicker, title: title, desc: desc, stats: stats, params: params, hasRule: hasRule,
+        lastRun: jobs[key] === "done" ? "Terakhir: baru saja, dijalankan manual" : lastRun,
+        status: running ? "Berjalan" : active ? "Aktif" : "Dijeda", stCls: running ? "st off" : active ? "st ok" : "st off",
+        activeStr: active ? "true" : "false", swCls: active ? "switch is-on" : "switch", swLabel: (active ? "Jeda " : "Aktifkan ") + title,
+        toggle: function () { var o = Object.assign({}, self.state.jobOff || {}); o[key] = active; self.setState({ jobOff: o }); self.flash(title + (active ? " dijeda" : " diaktifkan")); },
+        ruleCls: s.manualPrice ? "switch" : "switch is-on", ruleStr: s.manualPrice ? "false" : "true",
+        toggleRule: function () { self.setState({ manualPrice: !self.state.manualPrice }); },
+        runLabel: running ? "Sedang berjalan…" : "Jalankan sekarang",
+        run: function () {
+          if (running) return;
+          var m = Object.assign({}, self.state.jobs || {}); m[key] = "running"; self.setState({ jobs: m });
+          setTimeout(function () {
+            var m2 = Object.assign({}, self.state.jobs || {}); m2[key] = "done";
+            var ex = (self.state.extraQ || []).filter(function (q) { return q.id !== RUNQ[key].id; });
+            var entry = { time: "Baru saja", src: title, status: "Sukses", stCls: "st ok", updated: key === "discover" ? "41 dicek" : "312", missing: "0", dur: key === "discover" ? "3 mnt 02 dtk" : "2 mnt 44 dtk", note: "1 item baru di antrian" };
+            self.setState({ jobs: m2, extraQ: [RUNQ[key]].concat(ex), newLogs: [entry].concat(self.state.newLogs || []) });
+            self.flash(title + " selesai · 1 item masuk antrian");
+          }, 1800);
+        } };
+    }
+    function go(t, extra) { return function () { self.setState(Object.assign({ tab: t, editId: null }, extra || {})); }; }
+    var TAB_META = {
+      overview: ["Ringkasan", "M3.5 3.5h5v5h-5zM11.5 3.5h5v5h-5zM3.5 11.5h5v5h-5zM11.5 11.5h5v5h-5z"],
+      queue: ["Antrian", "M3 11l2-6.5h10L17 11v4.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 11h4.2l.8 2h4l.8-2H17"],
+      catalog: ["Katalog", "M4 5.5h12M4 10h12M4 14.5h8"],
+      sync: ["Jadwal", "M16 10a6 6 0 1 1-1.8-4.3M16 3.5V7h-3.5"],
+      revenue: ["Komisi", "M4 15V9M10 15V4M16 15v-4"],
+      brand: ["Brand", "M10 3.5l1.8 4 4.2.4-3.2 2.8 1 4.2L10 12.7 6.2 14.9l1-4.2L4 7.9l4.2-.4z"]
+    };
+    var inMore = tab === "more" || tab === "revenue" || tab === "brand";
+    var tabsDef = [["overview", "Ringkasan", 0], ["queue", "Antrian persetujuan", pending.length], ["catalog", "Katalog dan kurasi", needSpec], ["sync", "Jadwal job", sync.lazada === "done" ? 0 : 1], ["revenue", "Klik dan komisi", 0], ["brand", "Brand dan tampilan", 0]];
+    var segStyle = function (on) { return "appearance: none; border: 0; cursor: pointer; height: 36px; padding: 0 14px; border-radius: 999px; font: 500 13px var(--font-sans); " + (on ? "background: var(--g-card-strong); color: var(--ink);" : "background: transparent; color: var(--ink-2);"); };
+    return {
+      theme: mode,
+      accStyle: "--accent: " + a[0] + "; --accent-tint: " + a[1] + "; --accent-ink: " + a[2] + "; --focus: " + a[0] + ";",
+      name: name || "pacepick", initial: ((name || "p").trim().charAt(0) || "P").toUpperCase(),
+      logo: s.logo || "", hasLogo: !!s.logo, noLogo: !s.logo,
+      tabs: tabsDef.map(function (t) { var on = t[0] === tab; return { label: t[1], short: TAB_META[t[0]][0], icon: TAB_META[t[0]][1], cls: (on ? "adm-navbtn is-on" : "adm-navbtn") + (t[0] === "revenue" || t[0] === "brand" ? " m-hide" : ""), current: on ? "page" : "false", hasBadge: t[2] > 0, badge: t[2], pick: go(t[0]) }; }),
+      toast: !!s.toast, toastText: s.toast || "",
+      isQueue: tab === "queue", goQueue: go("queue"), queueCount: pending.length,
+      qFilters: QF.map(function (f) { var on = f[0] === qf; return { label: f[1], count: pending.filter(f[2]).length, on: on ? "true" : "false", cls: on ? "pp-chip is-active" : "pp-chip", pick: function () { self.setState({ qf: f[0] }); } }; }),
+      selectAllLabel: shown.length && shown.every(function (q) { return selMap[q.id]; }) ? "Batalkan semua" : "Pilih semua",
+      selectAll: function () {
+        var all = shown.length && shown.every(function (q) { return selMap[q.id]; });
+        var m = Object.assign({}, selMap); shown.forEach(function (q) { if (all) delete m[q.id]; else m[q.id] = true; }); self.setState({ qsel: m });
+      },
+      hasSelection: selIds.length > 0, selText: selIds.length + " item dipilih",
+      clearSel: function () { self.setState({ qsel: {} }); },
+      bulkApprove: function () { decide(selIds, "approved", selIds.length + " item disetujui"); },
+      bulkDiscard: function () { decide(selIds, "discarded", selIds.length + " item dibuang"); },
+      queue: shown.map(function (q) {
+        var sel = !!selMap[q.id];
+        return { title: q.title, kind: q.kind === "new" ? "Produk baru" : "Pembaruan data", kindCls: q.kind === "new" ? "st ok" : "st off",
+          meta: q.brand + " · " + q.cat + " · " + q.job + " · " + q.time,
+          flags: q.flags.map(function (f) { return { text: f[0], cls: f[1] }; }),
+          lines: q.lines.map(function (l) { return { k: l[0], old: l[1], arrow: l[1] ? "  →  " : "", v: l[2] }; }),
+          hasNote: !!q.note, note: q.note, sel: sel, selStr: sel ? "true" : "false",
+          cardStyle: sel ? "box-shadow: inset 0 0 0 1px var(--line-strong), var(--g-shadow); background: var(--g-card-strong)" : "",
+          boxStyle: "appearance: none; cursor: pointer; flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 6px; display: flex; align-items: center; justify-content: center; border: 0; " + (sel ? "background: var(--ink); color: var(--bg);" : "background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-strong);"),
+          toggleSel: function () { var m = Object.assign({}, self.state.qsel || {}); if (m[q.id]) delete m[q.id]; else m[q.id] = true; self.setState({ qsel: m }); },
+          approve: function () { decide([q.id], "approved", q.title + " disetujui"); },
+          discard: function () { decide([q.id], "discarded", q.title + " dibuang"); },
+          edit: function () {
+            var d0 = { name: q.title, cat: q.cat, why: "" };
+            q.lines.forEach(function (l, i) { d0["v" + i] = l[2]; });
+            self.setState({ qEditId: q.id, qDraft: d0, qeError: false });
+          } };
+      }),
+      queueEmpty: shown.length === 0,
+      hasHistory: histOrder.length > 0,
+      history: histOrder.slice(0, 5).map(function (id) {
+        var q = allQ.filter(function (x) { return x.id === id; })[0];
+        return { title: q.title, label: ACT[decided[id]][0], cls: ACT[decided[id]][1],
+          undo: function () { var d = Object.assign({}, self.state.decided || {}); delete d[id]; self.setState({ decided: d }); self.flash("Dikembalikan ke antrian"); } };
+      }),
+      qEditing: !!qEd, qe: qEd || { fields: [] }, qeError: !!s.qeError,
+      closeQEdit: function () { self.setState({ qEditId: null }); },
+      saveQEdit: function () {
+        var d = self.state.qDraft || {};
+        if (!String(d.name || "").trim() || (allQ.filter(function (q) { return q.id === self.state.qEditId; })[0].kind === "new" && !String(d.why || "").trim())) { self.setState({ qeError: true }); return; }
+        decide([self.state.qEditId], "edited", "Disetujui dengan edit");
+      },
+      jobs: [
+        job("discover", "Job 1 · produk baru", "Cari produk baru", "Mencari kandidat lewat pencarian resmi Shopee dan Lazada Affiliate API. Semua kandidat masuk antrian, tidak ada yang tampil otomatis.",
+          [{ label: "Dicek", value: "38", cls: "pp-tile is-stone" }, { label: "Ke antrian", value: "4", cls: "pp-tile is-sage" }, { label: "Dilewati", value: "34", cls: "pp-tile is-clay" }],
+          [{ k: "Jadwal", v: "Setiap hari 02:00" }, { k: "Kata kunci", v: "sepatu lari, running tights, kaos lari, kaos kaki lari" }, { k: "Syarat toko", v: "Official/Mall, rating ≥ 4,8, terjual ≥ 50" }, { k: "Batas per run", v: "50 kandidat" }],
+          "Terakhir: hari ini 02:00 · 34 dilewati karena duplikat atau di luar syarat", false),
+        job("refresh", "Job 2 · data yang sudah ada", "Perbarui data produk", "Memeriksa harga, judul, gambar, dan toko untuk produk yang sudah tampil.",
+          [{ label: "Dicek", value: "312", cls: "pp-tile is-stone" }, { label: "Langsung", value: "1.190", cls: "pp-tile is-sage" }, { label: "Ke antrian", value: "4", cls: "pp-tile is-clay" }],
+          [{ k: "Jadwal", v: "06:00 dan 18:00" }, { k: "Sumber", v: "Shopee dan Lazada Affiliate API" }, { k: "Produk hilang", v: "Disembunyikan sementara" }],
+          "Terakhir: hari ini 06:00 · 1.190 harga diperbarui langsung", true)
+      ],
+      more: { cls: inMore ? "adm-navbtn m-nav is-on" : "adm-navbtn m-nav", current: inMore ? "page" : "false", pick: go("more") },
+      isMore: tab === "more", goMore: go("more"),
+      moreItems: [{ label: "Klik dan komisi", sub: "Klik per platform, estimasi komisi, dan asal klik", pick: go("revenue") }, { label: "Brand dan tampilan", sub: "Nama, logo, warna aksen, dan teks disclosure", pick: go("brand") }],
+      revCats: [["Sepatu lari", "3.214", "58", "Rp986.000"], ["Atasan", "812", "31", "Rp142.000"], ["Bawahan", "501", "17", "Rp104.000"], ["Aksesori", "285", "12", "Rp52.000"]].map(function (r) { return { name: r[0], clicks: r[1], buys: r[2], comm: r[3] }; }),
+      isOverview: tab === "overview", isCatalog: tab === "catalog", isSync: tab === "sync", isRevenue: tab === "revenue", isBrand: tab === "brand",
+      ranges: [["7", "7 hari"], ["30", "30 hari"]].map(function (r) { var on = r[0] === range; return { label: r[1], on: on ? "true" : "false", style: segStyle(on), pick: function () { self.setState({ range: r[0] }); } }; }),
+      kpis: range === "7" ? [
+        { label: "Klik keluar ke toko", value: "4.812", note: "Naik 12% dari minggu lalu" },
+        { label: "Estimasi komisi", value: "Rp1,28 jt", note: "Menunggu konfirmasi platform" },
+        { label: "Produk tampil", value: "303", note: "9 disembunyikan sementara" },
+        { label: "Harga segar", value: "96%", note: "Dicek kurang dari " + stale + " jam" }
+      ] : [
+        { label: "Klik keluar ke toko", value: "19.240", note: "Naik 8% dari bulan lalu" },
+        { label: "Estimasi komisi", value: "Rp5,11 jt", note: "Rp3,9 jt sudah dikonfirmasi" },
+        { label: "Produk tampil", value: "303", note: "9 disembunyikan sementara" },
+        { label: "Harga segar", value: "96%", note: "Dicek kurang dari " + stale + " jam" }
+      ],
+      chartLabel: "Grafik batang klik ke Shopee dan Lazada, " + (range === "7" ? "7 hari terakhir" : "4 minggu terakhir"),
+      bars: chart.map(function (c) {
+        return { label: c[0], sStyle: "height: " + Math.round(100 * c[1] / max * 0.86) + "%; background: var(--shopee)", lStyle: "height: " + Math.round(100 * c[2] / max * 0.86) + "%; background: var(--lazada)" };
+      }),
+      needSpecCount: needSpec,
+      lazadaIssue: sync.lazada === "done" ? "Lazada sudah tersinkron ulang. Tidak ada kegagalan baru." : "Sinkronisasi Lazada 12:15 gagal karena rate limit, dicoba lagi 13:15",
+      goHidden: go("catalog", { cf: "hidden" }), goNeedSpec: go("catalog", { cf: "spec" }), goSync: go("sync"),
+      topProducts: [["Nike", "Pegasus 41", 1204, 71, "Rp412.000"], ["ASICS", "Novablast 4", 862, 58, "Rp298.000"], ["Adidas", "Adizero SL2", 640, 66, "Rp176.000"], ["Ortuseight", "Hyperglide 2.0", 518, 100, "Rp61.000"], ["Nike", "Revolution 7", 455, 62, "Rp74.000"]].map(function (t) {
+        return { brand: t[0], name: t[1], clicks: NF.format(t[2]), shareStyle: "width: " + t[3] + "%; background: var(--shopee)", shareText: "Shopee " + t[3] + "%", comm: t[4] };
+      }),
+      quizCount: "1.386",
+      budgetAns: [["Di bawah Rp700 rb", 18], ["Rp700 rb–1,5 jt", 29], ["Rp1,5–2,5 jt", 41], ["Bebas", 12]].map(function (b) { return { label: b[0], pct: b[1], style: "width: " + b[1] + "%" }; }),
+      catalogCount: products.length,
+      q: s.q || "", setQ: function (e) { self.setState({ q: e.target.value }); },
+      catFilters: CF.map(function (f) { var on = f[0] === cf; return { label: f[1], count: products.filter(f[2]).length, on: on ? "true" : "false", cls: on ? "pp-chip is-active" : "pp-chip", pick: function () { self.setState({ cf: f[0] }); } }; }),
+      rows: rows, noRows: rows.length === 0,
+      editing: !!ed, ed: ed || {}, edError: !!s.edError,
+      closeEdit: function () { self.setState({ editId: null }); },
+      saveEdit: function () {
+        var d = self.state.draft || {}, ep2 = products.filter(function (p) { return p.id === self.state.editId; })[0];
+        var shoe = ep2.cat === "Sepatu lari";
+        if ((shoe && !(d.cushion && d.weight)) || !d.why) { self.setState({ edError: true }); return; }
+        var e = Object.assign({}, edits); e[ep2.id] = { cushion: d.cushion, weight: d.weight, drop: d.drop, use: d.use, why: d.why };
+        self.setState({ edits: e, editId: null }); self.flash("Kurasi " + ep2.name + " tersimpan");
+      },
+      sources: [srcCard("shopee", "Shopee", "Shopee Affiliate Open API", "06:00 dan 18:00", "1.204", "9", "06:00", "Sukses", "st ok"),
+                srcCard("lazada", "Lazada", "Lazada Affiliate API", "06:15 dan 18:15", "0", "–", "12:15", "Gagal", "st err")],
+      logs: logs,
+      hideMissingCls: s.keepMissing ? "switch" : "switch is-on", hideMissingStr: s.keepMissing ? "false" : "true",
+      toggleHideMissing: function () { self.setState({ keepMissing: !self.state.keepMissing }); },
+      staleHours: stale, setStale: function (e) { var v = parseInt(e.target.value, 10); self.setState({ stale: isNaN(v) ? 24 : Math.max(1, v) }); },
+      rangeRatio: s.ratio || "1.6", setRatio: function (e) { self.setState({ ratio: e.target.value }); },
+      sourcesClick: [["Halaman hasil quiz", 58], ["Detail produk", 31], ["Beranda", 11]].map(function (b) { return { label: b[0], pct: b[1], style: "width: " + b[1] + "%" }; }),
+      setName: function (e) { self.setState({ name: e.target.value }); },
+      setLogo: function (e) { var f = e.target.files && e.target.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { self.setState({ logo: r.result }); }; r.readAsDataURL(f); },
+      swatches: Object.keys(ACC).map(function (k) { var c = ACC[k][mode], on = k === accent; return { label: ACC[k].label, on: on ? "true" : "false", style: "background: " + c[1] + "; box-shadow: inset 0 0 0 7px " + c[0] + (on ? ", 0 0 0 2px var(--surface), 0 0 0 4px var(--ink)" : ""), pick: function () { self.setState({ accent: k }); } }; }),
+      themes: [["light", "Terang"], ["dark", "Gelap"]].map(function (t) { var on = t[0] === mode; return { label: t[1], on: on ? "true" : "false", cls: on ? "pp-chip is-active" : "pp-chip", pick: function () { self.setState({ theme: t[0] }); } }; }),
+      disclosure: s.disc != null ? s.disc : "Kami bisa dapat komisi kalau kamu beli lewat link di sini, tanpa biaya tambahan buatmu. Urutan rekomendasi tidak dibayar toko.",
+      setDisc: function (e) { self.setState({ disc: e.target.value }); },
+      saveBrand: function () { self.flash("Brand dan tampilan tersimpan"); }
+    };
+  }
+}
+</script>
+</body>
+</html>

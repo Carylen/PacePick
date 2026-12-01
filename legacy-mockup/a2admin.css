@@ -1,0 +1,46 @@
+.a2.adm{position:relative;overflow:hidden;background:var(--g-bg)}
+.a2 .blob{position:absolute;z-index:0}
+.a2 .adm-shell{position:relative;z-index:1}
+.a2 .adm-side{background:var(--g-card-strong);-webkit-backdrop-filter:blur(30px) saturate(120%);backdrop-filter:blur(30px) saturate(120%);border:0;border-bottom:0.5px solid var(--g-hair)}
+.a2 .adm-navbtn.is-on{background:var(--g-sel)}
+.a2 .kpi,.a2 .panel{background:var(--g-card);-webkit-backdrop-filter:blur(24px) saturate(120%);backdrop-filter:blur(24px) saturate(120%);border:0.5px solid var(--g-hair);box-shadow:var(--g-shadow);border-radius:22px}
+.a2 .tbl th,.a2 .tbl td{border-bottom-width:0.5px}
+.a2 .hbar{background:var(--g-sel)}
+.a2 .pp-chip{box-shadow:none;background:var(--g-card);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.a2 .pp-chip.is-active{background:var(--ink);color:var(--bg)}
+.a2 .pp-input{background:var(--g-card-strong);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.a2 .pp-btn--secondary{box-shadow:none;background:var(--g-card-strong)}
+.a2 .pp-disclosure{background:var(--g-card)}
+.a2 .drawer{background:var(--g-card-strong);-webkit-backdrop-filter:blur(30px) saturate(120%);backdrop-filter:blur(30px) saturate(120%);border-left:0.5px solid var(--g-hair);border-radius:24px 0 0 24px}
+.a2 .pp-tile{border-radius:18px}
+@container (min-width: 900px){
+.a2 .adm-side{margin:12px 0 12px 12px;border-radius:24px;border:0.5px solid var(--g-hair);box-shadow:var(--g-shadow);min-height:auto;height:calc(100vh - 24px);position:sticky;top:12px;box-sizing:border-box}
+}
+
+/* ===== versi mobile: navigasi bawah, daftar kartu, bottom sheet ===== */
+.a2 .d-only{display:none !important}
+.a2 .adm-ico{display:block;flex:none}
+.a2 .lbl-d{display:none}
+.a2 .m-list{display:flex;flex-direction:column}
+.a2 .m-item{padding:12px 0;border-top:0.5px solid var(--line)}
+.a2 .m-item:first-child{border-top:0}
+.a2 .m-link{appearance:none;border:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;width:100%;box-sizing:border-box}
+@container (max-width: 899px){
+.a2 .adm-shell{flex-wrap:nowrap;flex-direction:column;height:100vh;min-height:0}
+.a2 .adm-side{flex:none;min-height:0;padding:14px 16px 0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none}
+.a2 .adm-nav{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;overflow:visible;gap:2px;padding:6px;border-radius:28px;background:var(--g-card-strong);-webkit-backdrop-filter:blur(30px) saturate(120%);backdrop-filter:blur(30px) saturate(120%);box-shadow:var(--g-shadow)}
+.a2 .adm-navbtn{position:relative;flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:3px;height:54px;padding:4px 2px;border-radius:22px;font-size:11px;line-height:12px;font-weight:500;text-align:center;white-space:normal;color:var(--ink-2)}
+.a2 .adm-navbtn.is-on{color:var(--ink)}
+.a2 .adm-navbtn i{position:absolute;top:3px;left:calc(50% + 4px);margin:0}
+.a2 .m-hide{display:none}
+.a2 .adm-main{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;position:static;padding:8px 16px 108px}
+.a2 .drawer{top:auto;left:0;right:0;bottom:0;width:100%;max-width:none;max-height:90%;border-left:0;border-radius:28px 28px 0 0;z-index:8}
+.a2 .toast{z-index:9}
+@supports (height: 100dvh){.a2 .adm-shell{height:100dvh}}
+}
+@container (min-width: 900px){
+.a2 .d-only{display:block !important}
+.a2 .m-only,.a2 .m-nav,.a2 .adm-ico,.a2 .lbl-m{display:none !important}
+.a2 .lbl-d{display:inline}
+.a2 .m-hide{display:flex}
+}

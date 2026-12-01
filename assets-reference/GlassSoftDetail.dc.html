@@ -1,0 +1,275 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--bg:#f7f7f5;--surface:#ffffff;--surface-sunk:#efefec;--ink:#1a1a1a;--ink-2:#55554f;--ink-3:#6b6b64;--line:#e6e6e1;--line-strong:#8e8e86;--brand:#1a1a1a;--on-brand:#ffffff;--tile-sage:#dde5da;--tile-sage-ink:#26331f;--tile-clay:#eadbd0;--tile-clay-ink:#3f2617;--tile-stone:#e4e2dc;--tile-stone-ink:#33322d;--accent:#3f6b4a;--accent-tint:#dde5da;--accent-ink:#26331f;--warning:#8a5a00;--danger:#b3261e;--shopee:#ee4d2d;--shopee-tint:#fdece7;--shopee-ink:#a3311b;--lazada:#1a1f71;--lazada-tint:#e8e9f5;--lazada-ink:#1a1f71;--focus:#3f6b4a;--shadow-card:0 1px 2px rgba(20,20,15,0.04), 0 6px 20px rgba(20,20,15,0.05);--shadow-sheet:0 -8px 32px rgba(20,20,15,0.12);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--radius-sm:10px;--radius-md:16px;--radius-lg:22px;--radius-xl:28px;--radius-pill:999px;--font-sans:"Instrument Sans", system-ui, -apple-system, sans-serif;--font-voice:"Instrument Serif", Georgia, serif;--font-mono:"Geist Mono", ui-monospace, monospace;--text-display:500 32px/36px var(--font-sans);--text-title:500 22px/28px var(--font-sans);--text-numeral:600 28px/32px var(--font-sans);--text-heading:500 17px/24px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-caption:500 12px/16px var(--font-sans);--text-voice:italic 400 26px/28px var(--font-voice);--text-mono:400 12px/16px var(--font-mono);}}</style>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Redesign glass halus · alur dengan bandingkan</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/pacepick/tokens.css">
+<link rel="stylesheet" href="ds/pacepick/bundle.css">
+<link rel="stylesheet" href="redesign.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@1&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="rd rd-soft" data-theme="{{theme}}" style="{{accStyle}}">
+<div class="blob" aria-hidden="true" style="width: 320px; height: 320px; left: -110px; top: 40px; background: var(--blob1); opacity: .8"></div>
+<div class="blob" aria-hidden="true" style="width: 280px; height: 280px; right: -110px; top: 380px; background: var(--blob2); opacity: .8"></div>
+<div class="blob" aria-hidden="true" style="width: 260px; height: 260px; left: -40px; top: 700px; background: var(--blob3); opacity: .8"></div>
+
+<div class="rd-scroll" ref="{{setScroller}}" style="padding: 12px 14px 140px; display: flex; flex-direction: column; gap: 16px">
+
+<header class="soft" style="position: sticky; top: 0; z-index: 3; border-radius: 999px; height: 52px; padding: 0 6px 0 16px; display: flex; align-items: center; justify-content: space-between">
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}"><span class="pp-logo"><span class="pp-logo__mark">{{initial}}</span><span>{{name}}</span></span></sc-if>
+<sc-if value="{{notHome}}" hint-placeholder-val="{{ false }}"><button class="m-btn" onClick="{{goBack}}" style="width: auto; min-height: 44px; font-size: 14px; display: flex; align-items: center; gap: 6px"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l-6 6 6 6"></path></svg>{{backLabel}}</button></sc-if>
+<span class="pp-mono" style="color: var(--ink-3); padding-right: 12px">{{headerMeta}}</span>
+</header>
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<section style="padding: 16px 4px 0; display: flex; flex-direction: column; gap: 8px">
+<span class="pp-mono" style="color: var(--ink-3)">312 produk · dicek hari ini</span>
+<h1 style="margin: 0; font-size: 34px; line-height: 36px; font-weight: 500; letter-spacing: -0.035em">Sepatu lari yang <span class="pp-voice">pas</span>, harga yang jujur</h1>
+</section>
+<section style="border-radius: 24px; padding: 18px; display: flex; align-items: center; gap: 14px; background: var(--accent-tint); color: var(--accent-ink)">
+<div style="flex-grow: 1"><div style="font-size: 16px; font-weight: 500">Biar kami yang pilihkan</div><div style="font-size: 13px; margin-top: 2px">5 pertanyaan · 1 menit</div></div>
+<a class="pp-btn pp-btn--primary pp-btn--sm" href="App.dc.html" style="height: 40px">Mulai quiz</a>
+</section>
+<div style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -14px; padding: 2px 14px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><button class="{{f.cls}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for>
+</div>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{list}}" as="p" hint-placeholder-count="4">
+<div class="soft" style="border-radius: 22px; padding: 10px; display: flex; gap: 12px; align-items: center">
+<button class="m-btn" onClick="{{p.open}}" aria-label="Lihat {{p.name}}" style="width: 84px; height: 84px; flex: none; border-radius: 16px; background: var(--surface-sunk); display: flex; align-items: center; justify-content: center; color: var(--ink-2)"><svg viewBox="0 0 120 60" width="66" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M8 44c0-6 3-10 8-12l18-6 10-14c2-3 6-3 8 0l6 8c6 6 16 9 30 11 12 2 24 6 24 13v4c0 3-2 5-5 5H13c-3 0-5-2-5-5z"></path></svg></button>
+<button class="m-btn" onClick="{{p.open}}" style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 12px; color: var(--ink-3); display: flex; align-items: center; gap: 6px">{{p.brand}}<span style="{{p.rankStyle}}">{{p.rankText}}</span></span>
+<span style="font-size: 15px; font-weight: 500">{{p.name}}</span>
+<span class="pp-num" style="font-size: 16px; font-weight: 600">{{p.range}}</span>
+</button>
+<button class="{{p.cmpCls}}" aria-pressed="{{p.cmpOn}}" onClick="{{p.toggleCmp}}" style="align-self: flex-end">{{p.cmpLabel}}</button>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
+<div style="height: 220px; display: flex; align-items: center; justify-content: center; color: var(--ink-2)"><svg viewBox="0 0 120 60" width="280" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M8 44c0-6 3-10 8-12l18-6 10-14c2-3 6-3 8 0l6 8c6 6 16 9 30 11 12 2 24 6 24 13v4c0 3-2 5-5 5H13c-3 0-5-2-5-5z"></path><path d="M8 48h106"></path><path d="M50 22l8 4M46 27l8 4"></path></svg></div>
+<section class="soft-strong" style="border-radius: 26px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; color: var(--ink-3); display: flex; align-items: center; gap: 6px">{{d.brand}}<span class="pp-badge" style="background: var(--accent-tint); color: var(--accent-ink)">{{d.rankText}}</span></span><button class="{{d.cmpCls}}" aria-pressed="{{d.cmpOn}}" onClick="{{d.toggleCmp}}">{{d.cmpLabel}}</button></div>
+<h1 style="margin: 0; font-size: 30px; line-height: 32px; font-weight: 500; letter-spacing: -0.035em">{{d.name}}</h1>
+<div style="display: flex; align-items: baseline; gap: 8px"><span class="pp-num" style="font-size: 26px; font-weight: 600">{{d.loText}}</span><span style="font-size: 13px; color: var(--ink-3)">sampai {{d.hiText}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div class="pp-tile is-sage" style="min-height: 76px; padding: 12px; border-radius: 18px"><span>Bantalan</span><b style="font-size: 20px; line-height: 24px">{{d.cushion}}<small>/10</small></b></div>
+<div class="pp-tile is-clay" style="min-height: 76px; padding: 12px; border-radius: 18px"><span>Berat</span><b style="font-size: 20px; line-height: 24px">{{d.weight}}<small>g</small></b></div>
+<div class="pp-tile is-stone" style="min-height: 76px; padding: 12px; border-radius: 18px"><span>Drop</span><b style="font-size: 20px; line-height: 24px">{{d.drop}}<small>mm</small></b></div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-2)">{{d.why}}</p>
+</section>
+<section class="soft" style="border-radius: 26px; padding: 8px">
+<div style="padding: 12px 12px 6px; display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 500">Harga di {{d.storeCount}} toko</h2><span class="pp-mono" style="color: var(--ink-3)">pilih toko</span></div>
+<div role="radiogroup" aria-label="Pilih toko" style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{stores}}" as="r" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{r.on}}" onClick="{{r.pick}}" style="{{r.style}}">
+<sc-if value="{{r.isShopee}}" hint-placeholder-val="{{ true }}"><svg width="38" height="38" viewBox="0 0 32 32" role="img" aria-label="Shopee" style="flex: none; border-radius: 11px"><title>Shopee</title><rect width="32" height="32" rx="9" fill="#EE4D2D"></rect><path d="M9.5 12.5h13l-.9 11.2a1.6 1.6 0 0 1-1.6 1.5h-8a1.6 1.6 0 0 1-1.6-1.5z" fill="#FFFFFF"></path><path d="M12.5 12.5v-1a3.5 3.5 0 0 1 7 0v1" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path><path d="M18.2 16.6c-.5-.7-1.3-1-2.2-1-1.1 0-1.9.6-1.9 1.4 0 .9.8 1.2 2 1.5 1.3.3 2.2.7 2.2 1.7 0 1-.9 1.7-2.2 1.7-1 0-1.9-.4-2.4-1.1" fill="none" stroke="#EE4D2D" stroke-width="1.3" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{r.isLazada}}" hint-placeholder-val="{{ false }}"><svg width="38" height="38" viewBox="0 0 32 32" role="img" aria-label="Lazada" style="flex: none; border-radius: 11px"><title>Lazada</title><rect width="32" height="32" rx="9" fill="#1A1F71"></rect><path d="M16 25.5C9 20.5 6.5 16.8 6.5 13.3 6.5 10.6 8.6 8.6 11.2 8.6c1.8 0 3.5 1 4.8 2.8z" fill="#FF6A00"></path><path d="M16 25.5c7-5 9.5-8.7 9.5-12.2 0-2.7-2.1-4.7-4.7-4.7-1.8 0-3.5 1-4.8 2.8z" fill="#F0197F"></path><path d="M16 11.4V25.5L9 20.4" fill="#FF6A00"></path></svg></sc-if>
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; align-items: flex-start"><span style="font-size: 14px; font-weight: 500">{{r.store}}</span><span class="pp-mono" style="{{r.metaStyle}}">{{r.platform}} · {{r.fresh}}</span></div>
+<div style="text-align: right"><div style="font-size: 11px; font-weight: 500; color: var(--accent-ink)">{{r.tag}}</div><div class="pp-num" style="font-size: 16px; font-weight: 600">{{r.price}}</div></div>
+</button>
+</sc-for>
+</div>
+<p style="margin: 0; padding: 10px 12px 8px; font-size: 12px; line-height: 16px; color: var(--ink-3)">Harga final mengikuti toko. Komisi affiliate tidak menambah harga.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{isCompare}}" hint-placeholder-val="{{ false }}">
+<section style="padding: 12px 4px 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
+<h1 style="margin: 0; font-size: 28px; line-height: 30px; font-weight: 500; letter-spacing: -0.03em">Bandingkan <span class="pp-voice">produk</span></h1>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2)"><span aria-hidden="true">Beda saja</span><button class="{{diffCls}}" role="switch" aria-checked="{{diffStr}}" aria-label="Hanya tampilkan perbedaan" onClick="{{toggleDiff}}" style="appearance: none; border: 0; width: 40px; height: 24px; border-radius: 999px; position: relative; cursor: pointer; {{diffTrack}}"><span style="{{diffKnob}}"></span></button></div>
+</section>
+<sc-if value="{{cmpEmpty}}" hint-placeholder-val="{{ false }}">
+<div class="soft" style="border-radius: 24px; padding: 24px 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><div style="font-size: 16px; font-weight: 500">Pilih minimal 2 produk</div><p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-2)">Tekan “+ Bandingkan” di kartu produk. Maksimal 3 produk dari kategori yang sama.</p><button class="pp-btn pp-btn--primary pp-btn--sm" onClick="{{goHome}}">Pilih produk</button></div>
+</sc-if>
+<sc-if value="{{cmpReady}}" hint-placeholder-val="{{ true }}">
+<div style="position: sticky; top: 60px; z-index: 2; display: grid; grid-template-columns: {{cols}}; gap: 6px">
+<sc-for list="{{cmp}}" as="c" hint-placeholder-count="3">
+<div class="soft-strong" style="border-radius: 20px; padding: 10px; display: flex; flex-direction: column; gap: 6px; position: relative; min-width: 0">
+<button aria-label="Hapus {{c.name}} dari perbandingan" onClick="{{c.remove}}" style="appearance: none; border: 0; background: var(--g-sel); color: var(--ink); position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"></path></svg></button>
+<div style="height: 44px; display: flex; align-items: center; color: var(--ink-2)"><svg viewBox="0 0 120 60" width="64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 44c0-6 3-10 8-12l18-6 10-14c2-3 6-3 8 0l6 8c6 6 16 9 30 11 12 2 24 6 24 13v4c0 3-2 5-5 5H13c-3 0-5-2-5-5z"></path></svg></div>
+<span style="font-size: 11px; color: var(--ink-3)">{{c.brand}}</span>
+<span style="font-size: 13px; line-height: 16px; font-weight: 500">{{c.name}}</span>
+</div>
+</sc-for>
+<sc-if value="{{canAdd}}" hint-placeholder-val="{{ false }}"><button onClick="{{goHome}}" class="soft" style="appearance: none; cursor: pointer; border-radius: 20px; font: 500 13px var(--font-sans); color: var(--ink-2); min-height: 120px">+ Tambah</button></sc-if>
+</div>
+<section class="soft" style="border-radius: 24px; padding: 4px 12px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div style="padding: 12px 0; border-bottom: 0.5px solid var(--line)">
+<div class="pp-mono" style="color: var(--ink-3); margin-bottom: 6px">{{r.label}}</div>
+<div style="display: grid; grid-template-columns: {{cols}}; gap: 6px">
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="3"><div style="{{c.style}}"><sc-if value="{{c.best}}" hint-placeholder-val="{{ false }}"><span class="s-dot" style="background: var(--accent)"></span></sc-if>{{c.text}}</div></sc-for>
+</div>
+</div>
+</sc-for>
+<div style="padding: 12px 0; display: grid; grid-template-columns: {{cols}}; gap: 6px">
+<sc-for list="{{cmp}}" as="c" hint-placeholder-count="3"><button class="s-mini" onClick="{{c.open}}" style="justify-content: center; height: 40px">Lihat toko</button></sc-for>
+</div>
+</section>
+<p style="margin: 0 4px; font-size: 12px; line-height: 16px; color: var(--ink-3)"><span class="s-dot" style="background: var(--accent)"></span>menandai nilai terbaik di baris itu. Drop tidak punya nilai terbaik: tergantung gaya larimu.</p>
+</sc-if>
+</sc-if>
+</div>
+
+<sc-if value="{{showTray}}" hint-placeholder-val="{{ false }}">
+<div class="soft-strong" style="position: absolute; z-index: 4; left: 12px; right: 12px; bottom: 20px; border-radius: 999px; padding: 6px 6px 6px 18px; display: flex; align-items: center; gap: 10px">
+<div style="flex-grow: 1; min-width: 0"><div style="font-size: 14px; font-weight: 500">{{trayTitle}}</div><div style="font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{trayNames}}</div></div>
+<button class="m-btn" onClick="{{clearCmp}}" style="width: auto; min-height: 44px; padding: 0 8px; font-size: 13px; color: var(--ink-2)">Hapus</button>
+<button class="pp-btn pp-btn--primary" onClick="{{goCompare}}" style="height: 44px">Bandingkan</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
+<div class="soft-strong" style="position: absolute; z-index: 4; left: 12px; right: 12px; bottom: 20px; border-radius: 999px; padding: 6px 6px 6px 20px; display: flex; align-items: center; gap: 12px">
+<div style="flex: none; display: flex; flex-direction: column"><span class="pp-num" style="font-size: 16px; font-weight: 600">{{sel.price}}</span><span class="pp-mono" style="color: var(--ink-3)">{{sel.platform}}</span></div>
+<a class="pp-btn pp-btn--primary" href="#" rel="sponsored noopener" style="flex-grow: 1; height: 44px">Beli di {{sel.platform}} ↗</a>
+</div>
+</sc-if>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; z-index: 5; top: 76px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); font-size: 13px; padding: 10px 16px; border-radius: 999px; white-space: nowrap">{{toastText}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Brand"},"accent":{"editor":"enum","options":["sage","clay","plum","teal","ink"],"default":"sage","section":"Brand"},"brandName":{"editor":"text","default":"pacepick","section":"Brand"},"start":{"editor":"enum","options":["home","detail","compare"],"default":"detail"},"$preview":{"width":390,"height":844}}'>
+var ACC = {
+  sage: { light: ["#3f6b4a", "#dde5da", "#26331f"], dark: ["#9cc5a3", "#243024", "#cfe0cb"] },
+  clay: { light: ["#94512f", "#eadbd0", "#3f2617"], dark: ["#e3a982", "#3a2a20", "#ebd3c2"] },
+  plum: { light: ["#6b4463", "#e7dce4", "#3a2335"], dark: ["#d3a6c8", "#352533", "#ecd6e6"] },
+  teal: { light: ["#2b6767", "#d6e6e4", "#173838"], dark: ["#8cc8c4", "#1d3332", "#cde7e4"] },
+  ink:  { light: ["#1a1a1a", "#e4e2dc", "#33322d"], dark: ["#f2f2ee", "#2a2926", "#e0ded7"] }
+};
+var NF = new Intl.NumberFormat("id-ID");
+function rp(n) { return "Rp" + NF.format(n); }
+function S(p, store, price, h) { return { platform: p, store: store, price: price, h: h }; }
+var PRODUCTS = [
+  { id: 1, brand: "Nike", name: "Pegasus 41", range: "Rp1,8–2,1 jt", cushion: 8.5, weight: 280, drop: 10, use: "Easy run", why: "Bantalan empuk dan stabil, pas untuk 5–10 km tiga kali seminggu.",
+    stores: [S("Shopee", "Nike Official Store", 1799000, 4), S("Lazada", "LazMall Nike", 1849000, 6), S("Shopee", "Sportstation", 2099000, 26)] },
+  { id: 2, brand: "ASICS", name: "Novablast 4", range: "Rp1,9–2,2 jt", cushion: 9, weight: 255, drop: 8, use: "Easy run, tempo", why: "Paling memantul di kelasnya, enak untuk tempo santai.",
+    stores: [S("Shopee", "ASICS Official Store", 1899000, 5), S("Lazada", "LazMall ASICS", 2199000, 8)] },
+  { id: 3, brand: "New Balance", name: "Fresh Foam X 880v14", range: "Rp2,0–2,3 jt", cushion: 8, weight: 300, drop: 6, use: "Mileage tinggi", why: "Awet untuk mileage tinggi, upper lega untuk kaki lebar.",
+    stores: [S("Lazada", "LazMall New Balance", 1999000, 7), S("Lazada", "Sneakers ID", 2299000, 12)] },
+  { id: 4, brand: "Adidas", name: "Adizero SL2", range: "Rp1,3–1,7 jt", cushion: 7, weight: 230, drop: 8, use: "Latihan cepat", why: "Ringan dan responsif untuk mulai latihan kecepatan.",
+    stores: [S("Shopee", "adidas Official Store", 1299000, 3), S("Lazada", "LazMall adidas", 1399000, 5), S("Shopee", "Sportstation", 1599000, 9), S("Shopee", "Planet Sports", 1700000, 20)] },
+  { id: 5, brand: "Ortuseight", name: "Hyperglide 2.0", range: "Rp549–629 rb", cushion: 6, weight: 290, drop: 10, use: "Lari pendek", why: "Merek lokal yang nyaman untuk lari pendek.",
+    stores: [S("Shopee", "Ortuseight Official", 549000, 6), S("Shopee", "Sneakers Lokal", 629000, 10)] }
+];
+PRODUCTS.forEach(function (p, i) { p.rank = i + 1; p.lo = p.stores[0].price; p.hi = p.stores[p.stores.length - 1].price; });
+var FILTERS = [["all", "Semua", function () { return true; }], ["cheap", "Di bawah Rp1 jt", function (p) { return p.lo < 1000000; }], ["soft", "Bantalan empuk", function (p) { return p.cushion >= 8; }], ["light", "Ringan", function (p) { return p.weight < 260; }]];
+function byId(id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0]; }
+class Component extends DCLogic {
+  go(patch) { this.setState(patch); if (this.scroller) this.scroller.scrollTop = 0; }
+  flash(t) { var self = this; this.setState({ toast: t }); clearTimeout(this._t); this._t = setTimeout(function () { self.setState({ toast: "" }); }, 2000); }
+  renderVals() {
+    var s = this.state || {}, self = this;
+    var start = this.props.start || "detail";
+    var screen = s.screen || start;
+    var cmpIds = s.cmp || (start === "compare" ? [1, 2, 4] : start === "detail" ? [] : []);
+    var pid = s.pid || 1, selIdx = s.sel || 0, fid = s.filter || "all";
+    function toggle(id) {
+      return function () {
+        var l = (self.state && self.state.cmp) || cmpIds.slice();
+        l = l.slice();
+        var k = l.indexOf(id);
+        if (k >= 0) l.splice(k, 1);
+        else { if (l.length >= 3) { self.flash("Maksimal 3 produk"); return; } l.push(id); }
+        self.setState({ cmp: l });
+      };
+    }
+    function cmpProps(p) {
+      var on = cmpIds.indexOf(p.id) >= 0;
+      return { cmpOn: on ? "true" : "false", cmpCls: on ? "s-mini is-on" : "s-mini", cmpLabel: on ? "✓ Dibandingkan" : "+ Bandingkan", toggleCmp: toggle(p.id) };
+    }
+    var fn = FILTERS.filter(function (f) { return f[0] === fid; })[0][2];
+    var list = PRODUCTS.filter(fn).map(function (p) {
+      return Object.assign({ brand: p.brand, name: p.name, range: p.range, rankText: "#" + p.rank + " cocok", rankStyle: p.rank === 1 ? "background: var(--accent-tint); color: var(--accent-ink); padding: 2px 8px; border-radius: 999px; font-weight: 500" : "color: var(--ink-3)",
+        open: function () { self.go({ screen: "detail", pid: p.id, sel: 0, from: screen }); } }, cmpProps(p));
+    });
+    var p = byId(pid);
+    var stores = p.stores.map(function (r, i) {
+      var on = i === selIdx;
+      return { platform: r.platform, isShopee: r.platform === "Shopee", isLazada: r.platform === "Lazada", store: r.store, price: rp(r.price), fresh: r.h < 24 ? "dicek " + r.h + " jam lalu" : "dicek " + Math.round(r.h / 24) + " hari lalu",
+        tag: i === 0 ? "Termurah" : "", on: on ? "true" : "false",
+        dotStyle: "background: " + (r.platform === "Shopee" ? "var(--shopee)" : "var(--lazada)"),
+        metaStyle: "color: " + (r.h >= 24 ? "var(--warning)" : "var(--ink-3)"),
+        style: "appearance: none; border: 0; cursor: pointer; width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 20px; font: inherit; color: " + (i === 0 ? "var(--accent-ink)" : "var(--ink)") + "; text-align: left; -webkit-backdrop-filter: blur(24px) saturate(120%); backdrop-filter: blur(24px) saturate(120%); background: " + (i === 0 ? "var(--accent-tint)" : on ? "var(--g-card-strong)" : "var(--g-sel)") + "; background: " + (i === 0 ? "color-mix(in srgb, var(--accent-tint) " + (on ? "94" : "68") + "%, transparent)" : on ? "var(--g-card-strong)" : "var(--g-sel)") + "; box-shadow: " + (on ? "var(--g-shadow)" : "none"),
+        pick: function () { self.setState({ sel: i }); } };
+    });
+    var cmp = cmpIds.map(byId).filter(Boolean);
+    var n = cmp.length;
+    var diff = !!s.diff;
+    function best(vals, mode) {
+      if (mode === "none") return vals.map(function () { return false; });
+      var t = mode === "min" ? Math.min.apply(null, vals) : Math.max.apply(null, vals);
+      var c = vals.filter(function (v) { return v === t; }).length;
+      return vals.map(function (v) { return v === t && c < vals.length; });
+    }
+    var defs = [
+      ["Harga termurah", function (x) { return x.lo; }, function (x) { return rp(x.lo); }, "min"],
+      ["Toko termurah", function (x) { return x.stores[0].platform; }, function (x) { return x.stores[0].platform; }, "none"],
+      ["Jumlah toko", function (x) { return x.stores.length; }, function (x) { return x.stores.length + " toko"; }, "max"],
+      ["Bantalan", function (x) { return x.cushion; }, function (x) { return String(x.cushion).replace(".", ",") + " / 10"; }, "max"],
+      ["Berat", function (x) { return x.weight; }, function (x) { return x.weight + " g"; }, "min"],
+      ["Drop", function (x) { return x.drop; }, function (x) { return x.drop + " mm"; }, "none"],
+      ["Cocok untuk", function (x) { return x.use; }, function (x) { return x.use; }, "none"],
+      ["Peringkat untukmu", function (x) { return x.rank; }, function (x) { return "#" + x.rank; }, "min"]
+    ];
+    var rows = defs.map(function (d) {
+      var vals = cmp.map(d[1]);
+      var b = best(vals, d[3]);
+      var differs = vals.some(function (v) { return v !== vals[0]; });
+      return { label: d[0], differs: differs, cells: cmp.map(function (x, i) {
+        return { text: d[2](x), best: b[i], style: "font-size: 13px; line-height: 18px; min-width: 0; font-variant-numeric: tabular-nums; " + (b[i] ? "font-weight: 600; color: var(--ink);" : "font-weight: 400; color: var(--ink-2);") };
+      }) };
+    }).filter(function (r) { return !diff || r.differs; });
+    var colN = n < 3 ? n + 1 : 3;
+    var screenBack = { detail: s.from === "compare" ? "Perbandingan" : "Beranda", compare: "Beranda" };
+    var mode = this.props.theme === "dark" ? "dark" : "light";
+    var acc = ACC[ACC[this.props.accent] ? this.props.accent : "sage"][mode];
+    var brandName = (this.props.brandName || "pacepick").trim() || "pacepick";
+    return {
+      theme: mode,
+      accStyle: "--accent: " + acc[0] + "; --accent-tint: " + acc[1] + "; --accent-ink: " + acc[2] + "; --focus: " + acc[0] + ";",
+      name: brandName, initial: brandName.charAt(0).toUpperCase(),
+      setScroller: function (el) { self.scroller = el; },
+      isHome: screen === "home", notHome: screen !== "home", isDetail: screen === "detail", isCompare: screen === "compare",
+      backLabel: screenBack[screen] || "Beranda",
+      goBack: function () { self.go({ screen: screen === "detail" && s.from === "compare" ? "compare" : "home" }); },
+      goHome: function () { self.go({ screen: "home" }); },
+      headerMeta: screen === "compare" ? n + " dari 3 produk" : screen === "detail" ? "dicek " + p.stores[0].h + " jam lalu" : "Rabu",
+      filters: FILTERS.map(function (f) { var on = f[0] === fid; return { label: f[1], on: on ? "true" : "false", cls: on ? "s-pill is-on" : "s-pill", pick: function () { self.setState({ filter: f[0] }); } }; }),
+      list: list,
+      d: Object.assign({ brand: p.brand, name: p.name, rankText: "#" + p.rank + " cocok untukmu", loText: rp(p.lo), hiText: rp(p.hi), cushion: String(p.cushion).replace(".", ","), weight: p.weight, drop: p.drop, why: p.why, storeCount: p.stores.length }, cmpProps(p)),
+      stores: stores, sel: stores[Math.min(selIdx, stores.length - 1)],
+      cmp: cmp.map(function (x) { return { brand: x.brand, name: x.name, remove: toggle(x.id), open: function () { self.go({ screen: "detail", pid: x.id, sel: 0, from: "compare" }); } }; }),
+      cols: "repeat(" + colN + ", minmax(0, 1fr))",
+      canAdd: n < 3, cmpReady: n >= 2, cmpEmpty: n < 2,
+      rows: rows,
+      diffStr: diff ? "true" : "false", diffCls: diff ? "on" : "",
+      diffTrack: "background: " + (diff ? "var(--ink)" : "var(--line-strong)"),
+      diffKnob: "position: absolute; top: 3px; left: " + (diff ? "19px" : "3px") + "; width: 18px; height: 18px; border-radius: 50%; background: var(--surface)",
+      toggleDiff: function () { self.setState({ diff: !diff }); },
+      showTray: n > 0 && screen !== "compare" && screen !== "detail",
+      trayTitle: n === 1 ? "1 produk dipilih · pilih 1 lagi" : n + " produk dipilih",
+      trayNames: cmp.map(function (x) { return x.name; }).join(", "),
+      clearCmp: function () { self.setState({ cmp: [] }); },
+      goCompare: function () { self.go({ screen: "compare" }); },
+      toast: !!s.toast, toastText: s.toast || ""
+    };
+  }
+}
+</script>
+</body>
+</html>

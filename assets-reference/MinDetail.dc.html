@@ -1,0 +1,96 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--bg:#f7f7f5;--surface:#ffffff;--surface-sunk:#efefec;--ink:#1a1a1a;--ink-2:#55554f;--ink-3:#6b6b64;--line:#e6e6e1;--line-strong:#8e8e86;--brand:#1a1a1a;--on-brand:#ffffff;--tile-sage:#dde5da;--tile-sage-ink:#26331f;--tile-clay:#eadbd0;--tile-clay-ink:#3f2617;--tile-stone:#e4e2dc;--tile-stone-ink:#33322d;--accent:#3f6b4a;--accent-tint:#dde5da;--accent-ink:#26331f;--warning:#8a5a00;--danger:#b3261e;--shopee:#ee4d2d;--shopee-tint:#fdece7;--shopee-ink:#a3311b;--lazada:#1a1f71;--lazada-tint:#e8e9f5;--lazada-ink:#1a1f71;--focus:#3f6b4a;--shadow-card:0 1px 2px rgba(20,20,15,0.04), 0 6px 20px rgba(20,20,15,0.05);--shadow-sheet:0 -8px 32px rgba(20,20,15,0.12);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--radius-sm:10px;--radius-md:16px;--radius-lg:22px;--radius-xl:28px;--radius-pill:999px;--font-sans:"Instrument Sans", system-ui, -apple-system, sans-serif;--font-voice:"Instrument Serif", Georgia, serif;--font-mono:"Geist Mono", ui-monospace, monospace;--text-display:500 32px/36px var(--font-sans);--text-title:500 22px/28px var(--font-sans);--text-numeral:600 28px/32px var(--font-sans);--text-heading:500 17px/24px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-caption:500 12px/16px var(--font-sans);--text-voice:italic 400 26px/28px var(--font-voice);--text-mono:400 12px/16px var(--font-mono);}}</style>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Redesign minimalist · Detail produk</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/pacepick/tokens.css">
+<link rel="stylesheet" href="ds/pacepick/bundle.css">
+<link rel="stylesheet" href="redesign.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@1&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="rd rd-min" data-theme="{{theme}}">
+<div class="rd-scroll" style="padding-bottom: 110px">
+<header style="display: flex; justify-content: space-between; align-items: center; height: 60px; padding: 0 20px; position: sticky; top: 0; background: var(--surface); z-index: 2">
+<a href="MinHome.dc.html" style="color: var(--ink); font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px">← Kembali</a>
+<button class="m-btn" aria-pressed="{{savedStr}}" onClick="{{toggleSave}}" style="width: auto; min-height: 44px; font-size: 14px">{{saveText}}</button>
+</header>
+
+<div style="aspect-ratio: 1/1; background: var(--surface-sunk); display: flex; align-items: center; justify-content: center; color: var(--ink-3)"><svg viewBox="0 0 120 60" width="260" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M8 44c0-6 3-10 8-12l18-6 10-14c2-3 6-3 8 0l6 8c6 6 16 9 30 11 12 2 24 6 24 13v4c0 3-2 5-5 5H13c-3 0-5-2-5-5z"></path><path d="M8 48h106"></path><path d="M50 22l8 4M46 27l8 4"></path></svg></div>
+
+<div style="padding: 0 20px">
+<div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line)">
+<sc-for list="{{colors}}" as="c" hint-placeholder-count="3"><button class="m-btn" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+</div>
+
+<section style="padding: 28px 0 0">
+<div class="pp-mono" style="color: var(--ink-3)">Nike · Road running · #1 cocok</div>
+<h1 style="margin: 8px 0 0; font-size: 36px; line-height: 38px; font-weight: 500; letter-spacing: -0.04em">Pegasus 41</h1>
+<div class="pp-num" style="font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -0.04em; margin-top: 20px">Rp1.799.000</div>
+<div style="font-size: 13px; color: var(--ink-3); margin-top: 4px">Termurah dari 3 toko · tertinggi Rp2.099.000</div>
+</section>
+
+<p style="margin: 28px 0 0; font-family: var(--font-voice); font-style: italic; font-size: 22px; line-height: 28px">“Bantalan empuk dan stabil, pas untuk 5–10 km tiga kali seminggu.”</p>
+
+<section style="padding: 32px 0 0">
+<h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 500; color: var(--ink-3)">Spesifikasi</h2>
+<dl class="m-dl"><dt>Bantalan</dt><dd>8,5 / 10</dd><dt>Berat (UK 9)</dt><dd>280 g</dd><dt>Drop</dt><dd>10 mm</dd><dt>Cocok untuk</dt><dd>Easy run, 5–21K</dd></dl>
+</section>
+
+<section style="padding: 32px 0 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px"><h2 style="margin: 0; font-size: 13px; font-weight: 500; color: var(--ink-3)">Harga per toko</h2><span class="pp-mono" style="color: var(--ink-3)">pilih untuk membeli</span></div>
+<div role="radiogroup" aria-label="Pilih toko">
+<sc-for list="{{stores}}" as="r" hint-placeholder-count="3">
+<button class="m-btn m-row" role="radio" aria-checked="{{r.on}}" onClick="{{r.pick}}">
+<span aria-hidden="true" style="{{r.radio}}"></span>
+<div style="flex-grow: 1; min-width: 0"><div style="font-size: 15px; font-weight: 500">{{r.store}}</div><div class="pp-mono" style="{{r.metaStyle}}">{{r.platform}} · {{r.fresh}}</div></div>
+<div style="text-align: right"><div class="pp-num" style="font-size: 16px; font-weight: 600">{{r.price}}</div><div style="font-size: 11px; font-weight: 500; color: var(--accent)">{{r.tag}}</div></div>
+</button>
+</sc-for>
+</div>
+<p style="margin: 14px 0 0; font-size: 12px; line-height: 16px; color: var(--ink-3)">Harga final mengikuti toko. Kami bisa dapat komisi dari link ini tanpa biaya tambahan buatmu.</p>
+</section>
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 24px; background: var(--surface); border-top: 1px solid var(--line); z-index: 3">
+<a class="pp-btn pp-btn--primary pp-btn--block" href="#" rel="sponsored noopener" style="border-radius: 6px; justify-content: space-between"><span>Beli di {{sel.platform}}</span><span class="pp-num">{{sel.price}} ↗</span></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+var STORES = [["Shopee", "Nike Official Store", "Rp1.799.000", "dicek 4 jam lalu", false], ["Lazada", "LazMall Nike", "Rp1.849.000", "dicek 6 jam lalu", false], ["Shopee", "Sportstation", "Rp2.099.000", "dicek 1 hari lalu", true]];
+var COLORS = ["Hitam/putih", "Abu", "Sage"];
+class Component extends DCLogic {
+  renderVals() {
+    var s = this.state || {}, self = this, sel = s.sel || 0, color = s.color || 0, saved = !!s.saved;
+    var stores = STORES.map(function (r, i) {
+      var on = i === sel;
+      return { platform: r[0], store: r[1], price: r[2], fresh: r[3], tag: i === 0 ? "Termurah" : "", on: on ? "true" : "false",
+        metaStyle: "margin-top: 3px; color: " + (r[4] ? "var(--warning)" : "var(--ink-3)"),
+        radio: "flex: none; width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: " + (on ? "6px solid var(--ink)" : "1.5px solid var(--line-strong)"),
+        pick: function () { self.setState({ sel: i }); } };
+    });
+    return {
+      theme: this.props.theme === "dark" ? "dark" : "light",
+      stores: stores, sel: stores[sel],
+      colors: COLORS.map(function (c, i) { var on = i === color; return { label: c, on: on ? "true" : "false", pick: function () { self.setState({ color: i }); },
+        style: "width: auto; min-height: 44px; font-size: 14px; color: " + (on ? "var(--ink)" : "var(--ink-3)") + "; text-decoration: " + (on ? "underline" : "none") + "; text-underline-offset: 6px" }; }),
+      savedStr: saved ? "true" : "false", saveText: saved ? "Tersimpan" : "Simpan",
+      toggleSave: function () { self.setState({ saved: !saved }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
