@@ -1,0 +1,22 @@
+# DB pengembangan Pacepick — sengaja terpisah dari instance Postgres proyek lain.
+# Port host khusus (55432) supaya tidak bentrok dengan market-intelligence (5432) atau web (54329).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: pacepick-db
+    environment:
+      POSTGRES_USER: pacepick
+      POSTGRES_PASSWORD: pacepick
+      POSTGRES_DB: pacepick
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pacepick-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pacepick -d pacepick"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pacepick-db-data:

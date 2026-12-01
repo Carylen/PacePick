@@ -1,3 +1,5 @@
+import "server-only";
+import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { PrismaAdapter } from "@auth/prisma-adapter";
@@ -9,30 +11,22 @@ const credentialsSchema = z.object({
   password: z.string().min(8),
 });
 
-// Verifikasi password via scrypt dari Web Crypto — tanpa dependensi tambahan.
-// Format simpan: "<saltHex>:<hashHex>" di User.passwordHash.
-export async function hashPassword(password: string): Promise<string> {
-  const salt = crypto.getRandomValues(new Uint8Array(16));
-  const bits = await crypto.subtle.digest(
-    "SHA-256",
-    new Uint8Array([...salt, ...new TextEncoder().encode(password)]),
-  );
-  return `${Buffer.from(salt).toString("hex")}:${Buffer.from(bits).toString("hex")}`;
+// scrypt dengan salt acak per user. Format simpan: "<saltHex>:<hashHex>".
+// Dipakai di Node saja; middleware punya salinannya sendiri karena Edge tidak bisa impor Prisma.
+const SCRYPT_KEYLEN = 64;
+
+export function hashPassword(password: string): string {
+  const salt = randomBytes(16).toString("hex");
+  const hash = scryptSync(password, salt, SCRYPT_KEYLEN).toString("hex");
+  return `${salt}:${hash}`;
 }
 
-async function verifyPassword(stored: string, password: string): Promise<boolean> {
-  const [saltHex, hashHex] = stored.split(":");
-  if (!saltHex || !hashHex) return false;
-  const salt = new Uint8Array(Buffer.from(saltHex, "hex"));
-  const bits = await crypto.subtle.digest(
-    "SHA-256",
-    new Uint8Array([...salt, ...new TextEncoder().encode(password)]),
-  );
-  const expected = Buffer.from(hashHex, "hex");
-  const actual = Buffer.from(bits);
-  if (expected.length !== actual.length) return false;
-  // Bandingkan byte-per-byte, panjangnya selalu sama.
-  return expected.every((byte, index) => byte === actual[index]);
+export function verifyPassword(stored: string, password: string): boolean {
+  const [salt, hash] = stored.split(":");
+  if (!salt || !hash) return false;
+  const expected = Buffer.from(hash, "hex");
+  const actual = scryptSync(password, salt, expected.length);
+  return expected.length === actual.length && timingSafeEqual(expected, actual);
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -52,7 +46,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
         const user = await prisma.user.findUnique({ where: { email: parsed.data.email } });
         if (!user?.passwordHash) return null;
-        if (!(await verifyPassword(user.passwordHash, parsed.data.password))) return null;
+        if (!verifyPassword(user.passwordHash, parsed.data.password)) return null;
 
         return { id: user.id, email: user.email, role: user.role };
       },

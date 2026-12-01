@@ -1,4 +1,4 @@
-import { auth } from "@/lib/auth";
+import { edgeAuth as auth } from "@/lib/auth-edge";
 import { NextResponse, type NextRequest } from "next/server";
 
 const ADMIN_PREFIX = "/admin";
