@@ -1,21 +1,9 @@
-import { z } from "zod";
+import { productSchema } from "@/lib/validation";
 import { apiError, apiOk } from "@/lib/api";
 import { isApiError, requireAdmin } from "@/lib/auth-guard";
 import { prisma } from "@/lib/prisma";
 
-const schema = z.object({
-  slug: z.string().min(3).regex(/^[a-z0-9-]+$/),
-  name: z.string().min(3),
-  description: z.string().min(10),
-  brandId: z.string().min(1),
-  terrain: z.array(z.enum(["ROAD", "TRAIL", "TRACK", "MIXED"])).min(1),
-  dropMm: z.number().int().min(0).max(20),
-  cushionScore: z.number().int().min(0).max(10),
-  weightGram: z.number().int().min(80).max(600),
-  supportScore: z.number().int().min(0).max(10),
-  priceReference: z.number().int().min(0),
-  isPublished: z.boolean().default(false),
-});
+
 
 export async function GET() {
   const admin = await requireAdmin();
@@ -29,10 +17,10 @@ export async function POST(request: Request) {
   const admin = await requireAdmin();
   if (isApiError(admin)) return admin;
 
-  const parsed = schema.safeParse(await request.json().catch(() => null));
-  if (!parsed.success) return apiError("VALIDATION", parsed.error.issues[0]?.message ?? "Data tidak valid.");
+  const parsed = productSchema.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) return apiError("VALIDATION", parsed.error.issues[0]?.message ?? "Invalid payload.");
   if (await prisma.product.findUnique({ where: { slug: parsed.data.slug } })) {
-    return apiError("VALIDATION", "Slug sudah dipakai.");
+    return apiError("VALIDATION", "Slug already taken.");
   }
 
   const product = await prisma.product.create({ data: parsed.data });

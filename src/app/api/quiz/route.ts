@@ -11,10 +11,10 @@ export async function POST(request: Request) {
   const user = await getSessionUser();
 
   const limit = limitByIpAndUser(request, user?.id ?? null, 5, 60_000);
-  if (!limit.ok) return apiError("RATE_LIMITED", "Terlalu banyak percobaan quiz.", retryAfter(limit.resetAt));
+  if (!limit.ok) return apiError("RATE_LIMITED", "Too many quiz attempts.", retryAfter(limit.resetAt));
 
   const parsed = quizAnswersSchema.safeParse(await request.json().catch(() => null));
-  if (!parsed.success) return apiError("VALIDATION", parsed.error.issues[0]?.message ?? "Jawaban tidak valid.");
+  if (!parsed.success) return apiError("VALIDATION", parsed.error.issues[0]?.message ?? "Invalid answers.");
 
   const weights = await getWeights();
   const products = await prisma.product.findMany({

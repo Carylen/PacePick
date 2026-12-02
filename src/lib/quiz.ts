@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+// Answers arrive as JSON numbers; budget 0 means "no cap".
 export const quizAnswersSchema = z.object({
   terrain: z.enum(["ROAD", "TRAIL", "TRACK", "MIXED"]),
   weeklyKm: z.number().int().min(0).max(300),

@@ -85,6 +85,11 @@ export const t = {
     catalog: ["Buka katalog", "Open catalog"],
   },
   login: {
+    errors: {
+      BAD_EMAIL: ["Email belum benar.", "Enter a valid email address."],
+      BAD_PASSWORD: ["Kata sandi minimal 8 karakter.", "Password must be at least 8 characters."],
+      CREDENTIALS: ["Email atau kata sandi salah.", "Wrong email or password."],
+    },
     eyebrow: ["Masuk", "Sign in"],
     title: ["Panel Pacepick", "Pacepick panel"],
     lead: [
