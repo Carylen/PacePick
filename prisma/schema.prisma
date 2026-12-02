@@ -123,12 +123,14 @@ model ProductImage {
 }
 
 model Store {
-  id      String  @id @default(cuid())
-  slug    String  @unique
-  name    String
-  baseUrl String
-  isActive Boolean @default(true)
-  offers  Offer[]
+  id         String  @id @default(cuid())
+  slug       String  @unique
+  name       String
+  baseUrl    String
+  // Per-store scraper credential. Null means the store uses manual offers only.
+  scrapeToken String?
+  isActive   Boolean @default(true)
+  offers     Offer[]
 }
 
 model Offer {
