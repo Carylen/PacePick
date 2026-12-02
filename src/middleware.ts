@@ -2,7 +2,7 @@ import { edgeAuth as auth } from "@/lib/auth-edge";
 import { NextResponse, type NextRequest } from "next/server";
 
 const ADMIN_PREFIX = "/admin";
-const PROTECTED_PREFIXES = ["/admin", "/pantauan", "/sepatuku"];
+const PROTECTED_PREFIXES = ["/admin", "/sepatuku"];
 
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

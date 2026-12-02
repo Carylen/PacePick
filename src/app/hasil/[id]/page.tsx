@@ -16,7 +16,11 @@ export default async function Hasil({ params }: { params: Params }) {
       scores: {
         orderBy: { score: "desc" },
         take: 5,
-        include: { product: { select: { slug: true, name: true, priceReference: true, brand: { select: { name: true } } } } },
+        include: {
+          product: {
+            select: { slug: true, name: true, priceReference: true, brand: { select: { name: true } } },
+          },
+        },
       },
     },
   });
@@ -25,9 +29,9 @@ export default async function Hasil({ params }: { params: Params }) {
   const teratas = result.scores[0];
 
   return (
-    <main className="shell pt-10 pb-10">
+    <main className="shell pt-6 pb-10 sm:pt-10">
       <p className="text-caption uppercase tracking-widest text-ink-3">Hasil quiz</p>
-      <h1 className="mt-3 max-w-2xl text-[34px] leading-tight">
+      <h1 className="mt-3 max-w-2xl text-[28px] leading-tight sm:text-[34px]">
         {teratas ? `Kecocokan tertinggi: ${teratas.product.name}.` : "Belum ada produk yang cocok."}
       </h1>
       <p className="mt-3 text-small text-ink-2">
@@ -37,14 +41,14 @@ export default async function Hasil({ params }: { params: Params }) {
       {result.scores.length === 0 ? (
         <p className="mt-8 text-small text-ink-3">Katalog masih kosong. Coba lagi setelah produk ditambahkan.</p>
       ) : (
-        <ol className="mt-9 divide-y divide-line border-y border-line">
+        <ol className="mt-6 divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface sm:mt-9 sm:rounded-none sm:border-x-0 sm:border-b sm:border-t-0">
           {result.scores.map((row, index) => (
-            <li key={row.id} className="flex items-baseline justify-between gap-4 py-4">
-              <div className="flex items-baseline gap-4">
-                <span className="numeral w-6 text-caption text-ink-3">{String(index + 1).padStart(2, "0")}</span>
+            <li key={row.id} className="flex items-baseline justify-between gap-3 px-4 py-4">
+              <div className="flex items-baseline gap-3">
+                <span className="numeral w-5 text-caption text-ink-3">{String(index + 1).padStart(2, "0")}</span>
                 <div>
                   <p className="text-caption uppercase tracking-widest text-ink-3">{row.product.brand.name}</p>
-                  <Link href={`/produk/${row.product.slug}`} className="text-[17px] hover:underline">
+                  <Link href={`/produk/${row.product.slug}`} className="text-[16px] sm:text-[17px]">
                     {row.product.name}
                   </Link>
                 </div>
@@ -58,7 +62,7 @@ export default async function Hasil({ params }: { params: Params }) {
         </ol>
       )}
 
-      <div className="mt-8 flex gap-6 text-small">
+      <div className="mt-7 flex gap-5 text-small">
         <Link href="/quiz" className="text-accent underline underline-offset-4">
           Ulangi quiz
         </Link>
