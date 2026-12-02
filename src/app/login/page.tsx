@@ -7,9 +7,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
   const target = callbackUrl?.startsWith("/") ? callbackUrl : "/";
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-5">
-      <h1 className="text-2xl font-bold text-ink-950">Masuk ke Pacepick</h1>
-      <p className="mt-2 text-sm text-ink-700">
+    <main className="shell max-w-md pt-16 pb-10">
+      <p className="text-caption uppercase tracking-widest text-ink-3">Masuk</p>
+      <h1 className="mt-3 text-[32px] leading-tight">Panel Pacepick</h1>
+      <p className="mt-3 text-small text-ink-2">
         Dibutuhkan untuk pantauan harga, sepatuku, dan panel admin.
       </p>
       <LoginForm callbackUrl={target} />
