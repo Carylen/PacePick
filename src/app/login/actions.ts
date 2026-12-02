@@ -7,12 +7,9 @@ import { loginSchema } from "@/lib/validation";
 
 export type LoginState = { error?: string; callbackUrl?: string };
 
-// Hanya izinkan path internal supaya callbackUrl tidak bisa dipakai open redirect.
-function safeCallback(value: string | undefined): string {
-  if (!value) return "/";
-  if (value.startsWith("/") && !value.startsWith("//")) return value;
-  return "/";
-}
+// Only internal paths, so callbackUrl cannot be used as an open redirect.
+const safePath = (value: string | undefined) =>
+  value?.startsWith("/") && !value.startsWith("//") ? value : "/";
 
 export async function loginAction(_state: LoginState, formData: FormData): Promise<LoginState> {
   const parsed = loginSchema.safeParse({
@@ -21,11 +18,8 @@ export async function loginAction(_state: LoginState, formData: FormData): Promi
     callbackUrl: formData.get("callbackUrl") ?? undefined,
   });
 
-  if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Input belum lengkap." };
-  }
-
-  const target = safeCallback(parsed.data.callbackUrl);
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message };
+  const target = safePath(parsed.data.callbackUrl);
 
   try {
     await signIn("credentials", {
@@ -34,9 +28,7 @@ export async function loginAction(_state: LoginState, formData: FormData): Promi
       redirectTo: target,
     });
   } catch (error) {
-    if (error instanceof AuthError) {
-      return { error: "Email atau kata sandi salah.", callbackUrl: target };
-    }
+    if (error instanceof AuthError) return { error: "Email atau kata sandi salah.", callbackUrl: target };
     throw error;
   }
 

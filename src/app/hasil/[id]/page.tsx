@@ -2,13 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { formatRupiah } from "@/lib/format";
+import { getLang } from "@/lib/lang-server";
+import { pick } from "@/lib/lang";
+import { t } from "@/lib/dict";
 
 export const dynamic = "force-dynamic";
 
-type Params = Promise<{ id: string }>;
-
-export default async function Hasil({ params }: { params: Params }) {
+export default async function ResultPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const lang = await getLang();
 
   const result = await prisma.quizResult.findUnique({
     where: { publicId: id },
@@ -17,29 +19,25 @@ export default async function Hasil({ params }: { params: Params }) {
         orderBy: { score: "desc" },
         take: 5,
         include: {
-          product: {
-            select: { slug: true, name: true, priceReference: true, brand: { select: { name: true } } },
-          },
+          product: { select: { slug: true, name: true, priceReference: true, brand: { select: { name: true } } } },
         },
       },
     },
   });
   if (!result) notFound();
 
-  const teratas = result.scores[0];
+  const top = result.scores[0];
 
   return (
     <main className="shell pt-6 pb-10 sm:pt-10">
-      <p className="text-caption uppercase tracking-widest text-ink-3">Hasil quiz</p>
+      <p className="text-caption uppercase tracking-widest text-ink-3">{pick(lang, t.result.eyebrow)}</p>
       <h1 className="mt-3 max-w-2xl text-[28px] leading-tight sm:text-[34px]">
-        {teratas ? `Kecocokan tertinggi: ${teratas.product.name}.` : "Belum ada produk yang cocok."}
+        {top ? `${pick(lang, t.result.top)} ${top.product.name}.` : pick(lang, t.result.none)}
       </h1>
-      <p className="mt-3 text-small text-ink-2">
-        Diurutkan dari skor kecocokan jawabanmu. Skor bukan iklan — tidak ada slot yang dibayar toko.
-      </p>
+      <p className="mt-3 text-small text-ink-2">{pick(lang, t.result.lead)}</p>
 
       {result.scores.length === 0 ? (
-        <p className="mt-8 text-small text-ink-3">Katalog masih kosong. Coba lagi setelah produk ditambahkan.</p>
+        <p className="mt-8 text-small text-ink-3">{pick(lang, t.result.empty)}</p>
       ) : (
         <ol className="mt-6 divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface sm:mt-9 sm:rounded-none sm:border-x-0 sm:border-b sm:border-t-0">
           {result.scores.map((row, index) => (
@@ -64,10 +62,10 @@ export default async function Hasil({ params }: { params: Params }) {
 
       <div className="mt-7 flex gap-5 text-small">
         <Link href="/quiz" className="text-accent underline underline-offset-4">
-          Ulangi quiz
+          {pick(lang, t.result.retry)}
         </Link>
         <Link href="/produk" className="text-ink-2 underline underline-offset-4">
-          Buka katalog
+          {pick(lang, t.result.catalog)}
         </Link>
       </div>
     </main>

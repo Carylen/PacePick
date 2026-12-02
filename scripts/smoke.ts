@@ -85,10 +85,11 @@ async function main() {
   const productId = list.products.find((p) => p.slug === "uji-1")!.id;
   const tanpaOffer = list.products.find((p) => p.slug !== "uji-1")!.id;
   const prices = await req(`/api/prices/${productId}`, new Map());
-  const priceBody = (await prices.json()) as { tier: string | null; offers: unknown[]; failures: unknown[] };
+  const priceBody = (await prices.json()) as { offers: { tier: string }[]; failures: unknown[] };
   check("harga produk 200", prices.status, 200);
-  check("harga memakai tier manual", priceBody.tier, "MANUAL");
-  check("harga produk tanpa offer tetap 200 kosong", (await (await req(`/api/prices/${tanpaOffer}`, new Map())).json()).tier, null);
+  check("harga memakai tier manual", priceBody.offers[0]?.tier, "MANUAL");
+  const kosong = (await (await req(`/api/prices/${tanpaOffer}`, new Map())).json()) as { offers: unknown[] };
+  check("harga produk tanpa offer tetap 200 kosong", kosong.offers.length, 0);
 
   // 6. Quiz: valid, invalid, lalu rate limit
   const quizJar: Jar = new Map();

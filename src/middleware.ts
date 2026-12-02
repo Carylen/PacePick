@@ -1,28 +1,28 @@
 import { edgeAuth as auth } from "@/lib/auth-edge";
 import { NextResponse, type NextRequest } from "next/server";
 
-const ADMIN_PREFIX = "/admin";
-const PROTECTED_PREFIXES = ["/admin", "/sepatuku"];
+// Only routes that exist and need a session. Everything else stays public.
+const PRIVATE = ["/admin", "/sepatuku"];
 
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  const needsAuth = PROTECTED_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-  );
-  if (!needsAuth) return NextResponse.next();
-
-  const session = await auth();
-  if (session?.user?.id) {
-    // Halaman admin tetap dicek ulang di server (requireAdmin) — ini hanya lapis pertama.
-    if (pathname.startsWith(ADMIN_PREFIX) && session.user.role !== "ADMIN") {
-      return NextResponse.redirect(new URL("/", request.url));
-    }
+  if (!PRIVATE.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))) {
     return NextResponse.next();
   }
 
-  const loginUrl = new URL("/login", request.url);
-  loginUrl.searchParams.set("callbackUrl", `${pathname}${search}`);
-  return NextResponse.redirect(loginUrl);
+  const session = await auth();
+  if (!session?.user?.id) {
+    const login = new URL("/login", request.url);
+    login.searchParams.set("callbackUrl", `${pathname}${search}`);
+    return NextResponse.redirect(login);
+  }
+
+  // Admin role is rechecked on the server; this is only the first layer.
+  if (pathname.startsWith("/admin") && session.user.role !== "ADMIN") {
+    return NextResponse.redirect(new URL("/", request.url));
+  }
+
+  return NextResponse.next();
 }
 
 export const config = {

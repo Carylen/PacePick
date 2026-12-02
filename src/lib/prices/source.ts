@@ -5,7 +5,6 @@ export type PriceQuote = {
   storeName: string;
   url: string;
   price: number; // integer rupiah
-  inStock: boolean;
   tier: Tier;
   fetchedAt: Date;
 };

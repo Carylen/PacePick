@@ -9,56 +9,32 @@ export const quizAnswersSchema = z.object({
 });
 
 export type QuizAnswers = z.infer<typeof quizAnswersSchema>;
+/** Partial answers while the quiz is in progress. */
+export type Draft = Partial<QuizAnswers>;
 
-export const auditSchema = z.object({
-  terrain: z.number().min(0).max(1),
-  weeklyKm: z.number().min(0).max(1),
-  pace: z.number().min(0).max(1),
-  pronation: z.number().min(0).max(1),
-  budget: z.number().min(0).max(1),
-});
+export type Weights = { terrain: number; weeklyKm: number; pace: number; pronation: number; budget: number };
 
-export type QuizWeightsRule = z.infer<typeof auditSchema>;
-
-type ProductFacts = {
+type Facts = {
   terrain: string[];
-  weightGram: number;
-  cushionScore: number;
   supportScore: number;
   priceReference: number;
-  /** 0-1 hasil normalisasi ritme semua produk; 1 = paling cepat. */
-  paceRank: number;
+  paceRank: number; // 0 = heaviest, 1 = lightest
 };
 
-const PACE_BY_FACT: Record<QuizAnswers["pace"], "light" | "cushion"> = {
-  SANTAI: "cushion",
-  SEDANG: "light",
-  CEPAT: "light",
-};
+const PACE_WANTS_LIGHT = { SANTAI: false, SEDANG: true, CEPAT: true };
+const PRONATION_WANTS_SUPPORT = { NETRAL: false, OVER: true, UNDER: false };
 
-const PRONATION_NEED: Record<QuizAnswers["pronation"], "support" | "neutral"> = {
-  NETRAL: "neutral",
-  OVER: "support",
-  UNDER: "neutral",
-};
-
-/**
- * Skor 0-100. Bobot datang dari DB (QuizWeights) sehingga rumus bisa diubah
- * tanpa deploy, dan tiap hasil menyimpan weightsId supaya tetap bisa dijelaskan.
- */
-export function scoreProduct(
-  product: ProductFacts,
-  answers: QuizAnswers,
-  weights: QuizWeightsRule,
-): number {
-  const terrain = product.terrain.includes(answers.terrain) ? 1 : 0;
-
-  // Selisih jarak mingguan yang dijawab dengan jarak tipikal produk.
+// Score 0-100. Weights come from the DB so the formula can change without a deploy.
+export function scoreProduct(facts: Facts, answers: QuizAnswers, weights: Weights): number {
+  const terrain = facts.terrain.includes(answers.terrain) ? 1 : 0;
   const weekly = 1 - Math.min(1, Math.abs(answers.weeklyKm - 40) / 60);
-
-  const pace = answerPaceScore(product, answers.pace);
-  const pronation = answerPronationScore(product, answers.pronation);
-  const budget = product.priceReference <= answers.budget ? 1 : Math.max(0, 1 - (product.priceReference - answers.budget) / Math.max(1, answers.budget));
+  const pace = PACE_WANTS_LIGHT[answers.pace] ? facts.paceRank : 1 - facts.paceRank;
+  const support = facts.supportScore / 10;
+  const pronation = PRONATION_WANTS_SUPPORT[answers.pronation] ? support : 1 - Math.abs(support - 0.5) * 2;
+  const budget =
+    facts.priceReference <= answers.budget
+      ? 1
+      : Math.max(0, 1 - (facts.priceReference - answers.budget) / Math.max(1, answers.budget));
 
   const total =
     terrain * weights.terrain +
@@ -67,17 +43,6 @@ export function scoreProduct(
     pronation * weights.pronation +
     budget * weights.budget;
 
-  const maxWeight = Object.values(weights).reduce((sum, value) => sum + value, 0);
-  return Math.round((total / (maxWeight || 1)) * 100);
-}
-
-function answerPaceScore(product: ProductFacts, pace: QuizAnswers["pace"]): number {
-  const wantsLight = PACE_BY_FACT[pace] === "light";
-  return wantsLight ? product.paceRank : 1 - product.paceRank;
-}
-
-function answerPronationScore(product: ProductFacts, pronation: QuizAnswers["pronation"]): number {
-  const needsSupport = PRONATION_NEED[pronation] === "support";
-  const supportRatio = product.supportScore / 10;
-  return needsSupport ? supportRatio : 1 - Math.abs(supportRatio - 0.5) * 2;
+  const max = Object.values(weights).reduce((sum, value) => sum + value, 0);
+  return Math.round((total / (max || 1)) * 100);
 }

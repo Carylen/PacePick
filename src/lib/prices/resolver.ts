@@ -3,84 +3,53 @@ import type { Tier } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import type { PriceQuote, PriceSource } from "@/lib/prices/source";
 
-const TIER_TIMEOUT_MS = 3_000;
-const TOTAL_TIMEOUT_MS = 8_000;
+const TIER_TIMEOUT = 3_000;
+const TOTAL_TIMEOUT = 8_000;
 
-function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
-  return Promise.race([
-    promise,
-    new Promise<never>((_, reject) =>
-      setTimeout(() => reject(new Error(`timeout ${ms}ms di tier ${label}`)), ms),
-    ),
+const withTimeout = <T>(work: Promise<T>, ms: number, tier: Tier) =>
+  Promise.race([
+    work,
+    new Promise<never>((_, reject) => setTimeout(() => reject(new Error(`timeout at ${tier}`)), ms)),
   ]);
-}
 
-type ResolveResult = {
-  quotes: PriceQuote[];
-  tier: Tier | null;
-  failures: { tier: Tier; reason: string }[];
-};
+type Failure = { tier: Tier; reason: string };
 
 /**
- * Rantai wajib: MANUAL -> AFFILIATE -> SCRAPE.
- * Tier pertama yang menghasilkan harga dipakai; sisanya tidak dijalankan.
- * Kegagalan dicatat ke price_fetch_log, halaman tidak ikut gagal.
+ * Chain order is fixed: MANUAL -> AFFILIATE -> SCRAPE.
+ * The first tier with prices wins; failures are logged, never thrown.
  */
-export async function resolvePrices(
-  productId: string,
-  sources: PriceSource[],
-): Promise<ResolveResult> {
-  const ordered = [...sources].sort(
-    (a, b) => tierRank(a.tier) - tierRank(b.tier),
-  );
-  const failures: ResolveResult["failures"] = [];
-  const deadline = Date.now() + TOTAL_TIMEOUT_MS;
+export async function resolvePrices(productId: string, sources: PriceSource[]) {
+  const failures: Failure[] = [];
+  const deadline = Date.now() + TOTAL_TIMEOUT;
 
-  for (const [index, source] of ordered.entries()) {
-    const remaining = deadline - Date.now();
-    if (remaining <= 0) {
-      failures.push({ tier: source.tier, reason: "anggaran waktu total habis" });
-      continue;
-    }
+  for (const source of sources) {
+    const left = deadline - Date.now();
+    if (left <= 0) break;
+
     try {
-      const quotes = await withTimeout(
-        source.fetchPrices(productId),
-        Math.min(TIER_TIMEOUT_MS, remaining),
-        source.tier,
-      );
+      const quotes = await withTimeout(source.fetchPrices(productId), Math.min(TIER_TIMEOUT, left), source.tier);
       if (quotes.length > 0) {
         await logFailures(productId, failures);
-        return { quotes, tier: source.tier, failures };
+        return { quotes, failures };
       }
-      failures.push({ tier: source.tier, reason: "tidak ada harga" });
+      failures.push({ tier: source.tier, reason: "no prices" });
     } catch (cause) {
-      const reason = cause instanceof Error ? cause.message : "gagal tanpa pesan";
-      failures.push({ tier: source.tier, reason });
+      failures.push({ tier: source.tier, reason: cause instanceof Error ? cause.message : "unknown" });
     }
-    // Tier terakhir gagal juga tetap dicatat, keluar loop.
-    if (index === ordered.length - 1) await logFailures(productId, failures);
   }
 
-  return { quotes: [], tier: null, failures };
+  await logFailures(productId, failures);
+  return { quotes: [] as PriceQuote[], failures };
 }
 
-function tierRank(tier: Tier): number {
-  return tier === "MANUAL" ? 0 : tier === "AFFILIATE" ? 1 : 2;
-}
-
-async function logFailures(productId: string, failures: ResolveResult["failures"]) {
+async function logFailures(productId: string, failures: Failure[]) {
   if (failures.length === 0) return;
   await prisma.priceFetchLog.createMany({
-    data: failures.map((failure) => ({
-      productId,
-      tier: failure.tier,
-      ok: false,
-      reason: failure.reason,
-    })),
+    data: failures.map((failure) => ({ productId, tier: failure.tier, ok: false, reason: failure.reason })),
   });
 }
 
-/** Tier manual: harga yang sudah diinput admin — selalu tersedia. */
+// Manual tier: admin-entered prices, always available.
 export const manualSource: PriceSource = {
   tier: "MANUAL",
   async fetchPrices(productId) {
@@ -93,7 +62,6 @@ export const manualSource: PriceSource = {
       storeName: offer.store.name,
       url: offer.url,
       price: offer.price,
-      inStock: offer.inStock,
       tier: "MANUAL" as const,
       fetchedAt: offer.fetchedAt,
     }));

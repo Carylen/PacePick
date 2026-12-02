@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { formatRupiah, formatUmur } from "@/lib/format";
+import { formatRupiah, formatAge } from "@/lib/format";
+import { getLang } from "@/lib/lang-server";
+import { pick } from "@/lib/lang";
+import { t } from "@/lib/dict";
 
 export const dynamic = "force-dynamic";
 
-export default async function Pantauan() {
+export default async function Watch() {
+  const lang = await getLang();
   const offers = await prisma.offer.findMany({
     where: { inStock: true },
     orderBy: { price: "asc" },
@@ -18,38 +22,33 @@ export default async function Pantauan() {
       store: { select: { name: true } },
     },
   });
-  const termurah = offers[0];
-  const acuan = termurah ? termurah.product.priceReference : null;
-  const selisih = termurah && acuan !== null ? acuan - termurah.price : 0;
+
+  const cheapest = offers[0];
+  const gap = cheapest ? cheapest.product.priceReference - cheapest.price : 0;
 
   return (
     <main className="shell pt-6 pb-10 sm:pt-10">
-      <h1 className="text-[30px] sm:text-[32px]">Pantauan harga</h1>
-      <p className="mt-3 max-w-xl text-small text-ink-2">
-        Semua harga tersimpan, terurut termurah. "Harga acuan katalog" adalah angka rujukan admin,
-        bukan harga toko lain. Setiap baris membawa umur datanya sendiri.
-      </p>
+      <h1 className="text-[30px] sm:text-[32px]">{pick(lang, t.watch.title)}</h1>
+      <p className="mt-3 max-w-xl text-small text-ink-2">{pick(lang, t.watch.lead)}</p>
 
-      {termurah ? (
+      {cheapest ? (
         <div className="mt-6 rounded-lg bg-tile-sage p-5">
           <p className="text-caption uppercase tracking-widest text-accent-ink/70">
-            Termurah dari {offers.length} harga tersimpan
+            {pick(lang, t.watch.cheapest)} {offers.length} {pick(lang, t.watch.saved)}
           </p>
-          <p className="numeral mt-2 text-[26px] leading-none text-accent-ink">{formatRupiah(termurah.price)}</p>
+          <p className="numeral mt-2 text-[26px] leading-none text-accent-ink">{formatRupiah(cheapest.price)}</p>
           <p className="mt-2 text-small text-accent-ink">
-            {termurah.product.name} di {termurah.store.name} ·{" "}
-            {selisih > 0
-              ? `${formatRupiah(selisih)} di bawah harga acuan katalog`
-              : "sama atau di atas harga acuan katalog"}
+            {cheapest.product.name} · {cheapest.store.name} ·{" "}
+            {gap > 0 ? `${formatRupiah(gap)} ${pick(lang, t.watch.below)}` : pick(lang, t.watch.above)}
           </p>
           <p className="mt-1 text-caption text-accent-ink/70">
-            Diperbarui {formatUmur(termurah.fetchedAt)}
+            {pick(lang, t.watch.updated)} {formatAge(cheapest.fetchedAt, lang)}
           </p>
         </div>
       ) : null}
 
       {offers.length === 0 ? (
-        <p className="mt-8 text-small text-ink-3">Belum ada harga tersimpan.</p>
+        <p className="mt-8 text-small text-ink-3">{pick(lang, t.watch.empty)}</p>
       ) : (
         <ul className="mt-6 divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface sm:rounded-none sm:border-x-0 sm:border-b sm:border-t-0">
           {offers.map((offer, index) => (
@@ -62,16 +61,15 @@ export default async function Pantauan() {
               </div>
               <div className="mt-1 flex items-center justify-between gap-3">
                 <p className="text-caption text-ink-3">
-                  {offer.store.name} · {offer.tier === "MANUAL" ? "manual" : offer.tier.toLowerCase()} ·{" "}
-                  {formatUmur(offer.fetchedAt)}
+                  {offer.store.name} · {offer.tier.toLowerCase()} · {formatAge(offer.fetchedAt, lang)}
                 </p>
                 <a
                   href={offer.url}
                   target="_blank"
                   rel="noopener noreferrer nofollow sponsored"
-                  className="rounded-pill border border-line-strong px-3 py-1 text-caption"
+                  className="rounded-pill border border-line-strong px-3 py-1.5 text-caption"
                 >
-                  ke toko
+                  {pick(lang, t.detail.toStore)}
                 </a>
               </div>
             </li>
