@@ -49,7 +49,7 @@ createServer(async (req, res) => {
 
   try {
     const result = await withCeiling(withPage((page) => scraper.scrape(page, body.url!)));
-    if (result.price === null) return send(res, 200, { quote: null });
+    if (result.blocked) return fail(res, 502, "SCRAPE_BLOCKED", "Login wall or captcha.");
     if (!result.inStock) return send(res, 200, { quote: null });
 
     send(res, 200, {
