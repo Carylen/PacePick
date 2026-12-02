@@ -19,6 +19,21 @@ export class ScrapeError extends Error {
   }
 }
 
+/** Reads the body but gives up as soon as `signal` aborts, even if it aborted already. */
+async function readJson(response: Response, signal: AbortSignal): Promise<unknown> {
+  if (signal.aborted) return null;
+  const text = await Promise.race([
+    response.text().catch(() => ""),
+    new Promise<null>((resolve) => signal.addEventListener("abort", () => resolve(null), { once: true })),
+  ]);
+  if (!text) return null;
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Calls the worker for one store. Mirrors docs/SCRAPER_CONTRACT.md.
  * Returns null when the store simply has nothing, throws ScrapeError otherwise.
@@ -43,16 +58,11 @@ export async function scrapeStore(input: {
 
   if (response.status === 403) throw new ScrapeError("SCRAPE_BAD_TOKEN");
   if (!response.ok) {
-    const body = (await response.json().catch(() => null)) as { error?: { code?: string } } | null;
+    const body = (await readJson(response, controller.signal)) as { error?: { code?: string } } | null;
     throw new ScrapeError(body?.error?.code ?? "SCRAPE_FAILED");
   }
 
-  // A body can stall too, so the read races the abort.
-  const body = await Promise.race([
-    response.json().catch(() => null),
-    new Promise<null>((resolve) => controller.signal.addEventListener("abort", () => resolve(null), { once: true })),
-  ]);
-  const parsed = replySchema.safeParse(body);
+  const parsed = replySchema.safeParse(await readJson(response, controller.signal));
   if (!parsed.success) throw new ScrapeError("SCRAPE_PARSE_FAILED");
   return parsed.data.quote;
 }

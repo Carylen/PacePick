@@ -3,6 +3,9 @@ import { prisma } from "@/lib/prisma";
 import type { PriceQuote, PriceSource } from "@/lib/prices/source";
 import { scrapeStore } from "@/lib/prices/worker";
 
+// Store.baseUrl is the page to open, so the worker address is its own setting.
+const workerUrl = () => process.env.WORKER_URL ?? "http://127.0.0.1:4010";
+
 const TIER_TIMEOUT = 3_000;
 const TOTAL_TIMEOUT = 8_000;
 
@@ -87,7 +90,7 @@ export async function collect(productId: string, budgetMs: number): Promise<Pric
       withTimeout(
         (signal) =>
           scrapeStore({
-            baseUrl: store.baseUrl,
+            baseUrl: workerUrl(),
             token: store.scrapeToken!,
             productId,
             storeSlug: store.slug,
@@ -115,6 +118,7 @@ export async function collect(productId: string, budgetMs: number): Promise<Pric
   }));
 
   for (const result of settled) {
+
     if (result.status !== "fulfilled" || !result.value) continue;
     const { store, reply } = result.value;
     quotes.push({
